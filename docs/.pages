@@ -1,0 +1,6 @@
+order: asc
+ignore_case: true
+nav:
+  - index.md
+  - ...
+  - Tips and Tricks

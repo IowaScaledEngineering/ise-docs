@@ -1,13 +1,12 @@
 Create and activate virtual environment in a location of your choosing:
 	python3 -m venv mkdocs.venv
 	source mkdocs.venv/bin/activate
-Clone mkdocs-material in a location of your choosing:
-	git clone https://github.com/squidfunk/mkdocs-material.git
-Install mkdocs-material and plugins
-	pip install -e mkdocs-material
-	pip install mkdocs-awesome-pages-plugin
-	pip install mkdocs-video
+Install mkdocs-material and plugins using the pinned requirements file from
+this repository:
+	pip install -r requirements.txt
 
-At least for the moment, there's a bug getting things to rebuild when a file
-updates.  The fix is:
-   pip install "click<8.3"
+Notes:
+- requirements.txt pins click==8.1.7 (<8.3) to avoid a bug where live rebuilds
+  fail to trigger when a file updates.
+- requirements.txt pins mkdocs-awesome-pages-plugin==2.10.1 (2.10.0+ is
+  required for ignore_case support in .pages).
