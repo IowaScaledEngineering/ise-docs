@@ -27,6 +27,20 @@
     margin-bottom: 1.2em;
 }
 
+/*
+ * Horizontal divider above "Tips and Tricks" in the top-level primary nav.
+ * Uses :nth-last-child(N) so adding products above "..." in docs/.pages
+ * doesn't affect it. If more top-level items are added below the divider in
+ * docs/.pages, update the number in :nth-last-child(1) to match the total
+ * number of items below the line (e.g. :nth-last-child(2) for two items).
+ * (Alternative for multiple dividers: add a sentinel link in docs/.pages
+ * such as `"---": https://divider` and style a[href="https://divider"].)
+ */
+.md-nav--primary > .md-nav__list > .md-nav__item:nth-last-child(1) {
+    border-top: 0.05rem solid var(--md-default-fg-color--lighter);
+    padding-top: 0.6em;
+}
+
 .video-container {
     width: 100%;
     aspect-ratio: 16/9;
