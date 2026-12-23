@@ -7,32 +7,29 @@ title: User Manual
 
 The SoundBytes Custom makes it easy to add rich, realistic sound to your model
 railroad, module, diorama, or display.  It plays custom WAV and MP3 audio files
-from a microSD card and supports **polyphonic playback**—meaning you can play a
+from a microSD card and supports polyphonic playback, meaning you can play a
 continuous background soundscape while triggering up to four independent sound
 effects simultaneously, all mixed together cleanly through the speaker.
 
 Inputs can come from simple switches or push buttons, optical train detectors,
-Arduinos, or any other device with an open-collector output.  Complete with
-control board, speaker, and microSD card, the SoundBytes Custom is a turnkey
-audio solution right out of the box.
+Arduinos, or any other device with an open-collector output—or event channels
+can be configured to self-trigger automatically at random intervals with no
+external wiring required.  Complete with control board, speaker, and microSD
+card, the SoundBytes Custom is a turnkey audio solution right out of the box.
 
 ### Features
 
-* Plays both **WAV (`.wav`)** and **MP3 (`.mp3`)** files, mono or stereo, across
-  a wide range of sample rates
-* **5-channel polyphonic mixer:** play an ambient background layer plus up to
-  four triggered event sounds at the same time
-* Built-in automatic **lookahead limiter** keeps single sounds at full loudness
-  while preventing harsh clipping when multiple sounds overlap
-* Flexible playback modes: Ambient (including a zero-folder root-directory
-  shortcut), One-Shot, Continuous, Beginning-Middle-End (BME), and Combined
-  Ambient + Event mode
+* Plays both wave  and MP3  files, mono or stereo, across a wide range of sample rates
+* 5-channel polyphonic mixer - play an ambient background layer plus up to four triggered event sounds at the same time
+* Flexible playback modes: Ambient, One-Shot, Continuous, Beginning-Middle-End (BME), and Combined Ambient + Event mode
 * Optional `config.txt` file for per-folder volume balancing, fade speeds,
-  ambient silence pauses, and per-input **sensor off-delay** (ideal for bridging
-  gaps between railcars on optical train detectors)
-* Playback can be initiated with switches, push buttons, an Arduino, or any
-  device with an [open-collector](../Tips and Tricks/Articles/opencollector.md)
-  output
+  ambient silence pauses, per-input sensor off-delay (ideal for bridging
+  gaps between railcars on optical train detectors), and per-channel random
+  self-triggering (with optional hold on duration)
+* Playback can be initiated automatically via internal random self-triggering,
+  or externally with switches, push buttons, an Arduino, or any device with an
+  [open-collector](../Tips and Tricks/Articles/opencollector.md) output (or both
+  at the same time)
 * Compatible with [TrainSpotter](https://www.iascaled.com/TrainSpotter) and
   [ATOM](https://www.iascaled.com/Atom) detectors
 * Comes complete with speaker, control board, and microSD card
@@ -42,6 +39,9 @@ audio solution right out of the box.
 
 * Layered layout soundscapes (e.g. a continuously rushing river with triggered
   crossing bells, horns, or animal sounds mixed on top)
+* Unattended standalone soundscapes with randomly self-triggered wildlife,
+  church bells, yard activity, or distant horns layered over continuous ambient
+  audio
 * Triggered industry, yard, farm, and town sound effects
 * Grade crossings, bridges, and depot voice announcements
 * Animated dioramas and displays
@@ -96,6 +96,14 @@ buttons, or sensors.
 Additionally, power and GND for external sensors (such as a TrainSpotter or ATOM
 detector) are available on the **SNS PWR** and **SNS GND** terminal blocks.
 
+!!! note "Optional Wiring with Self-Triggering"
+    If you want one or more event channels (`event1`–`event4`) to play
+    automatically at intervals without external switches or sensors, you
+    can leave those inputs unwired and configure
+    [Self-Triggering](#self-triggering)
+    in `config.txt`.  If a channel has both a physical input wired and
+    self-triggering configured, **either** one will trigger it.
+
 ### Step 4 - Sound File(s)
 
 Copy your `.wav` or `.mp3` sound files onto the microSD card and insert it into
@@ -119,7 +127,8 @@ are found, the **blue and orange LEDs** will blink alternately instead.
 
 During normal operation, the blue LED turns on whenever any input (`IN1`–`IN4`)
 is active (including while an input is being held active by a configured
-[sensor off-delay](#sensor-off-delay-bridging-railcar-gaps)).
+[sensor off-delay](#sensor-off-delay) or an active
+[self-trigger hold](#self-triggering)).
 
 ### Master Volume Control
 
@@ -199,16 +208,17 @@ files are present on the microSD card:
 
 | What is on the microSD card | Resulting Mode |
 | --------------------------- | -------------- |
-| Only `/ambient` folder (or audio files placed directly in the root `/` with no folders) | **Ambient-Only Mode** (any input unmutes/mutes the ambient sound) |
-| Only `/event1`–`/event4` folders | **Polyphonic Event Mode** (`IN1`–`IN4` trigger `event1`–`event4`, mixed together) |
-| **Both** `/ambient` **and** one or more `/event1`–`/event4` folders | **Combined Ambient + Event Mode** (`ambient` plays continuously in the background while `IN1`–`IN4` trigger events mixed on top) |
+| No folders (audio files placed directly in the root `/` ) | **Ambient-Only Mode** (Files from the ambient folder play continuously, and any input unmutes/mutes the ambient sound) |
+| Only `/ambient` folder | **Ambient-Only Mode** (Files from the ambient folder play continuously, and any input unmutes/mutes the ambient sound) |
+| Only `/event1`–`/event4` folders | **Polyphonic Event Mode** (`IN1`–`IN4` and/or configured self-triggers activate `event1`–`event4`, mixed together) |
+| **Both** `/ambient` **and** one or more `/event1`–`/event4` folders | **Combined Ambient + Event Mode** (`ambient` plays continuously in the background while `IN1`–`IN4` and/or self-triggers play events mixed on top) |
 
 ### Ambient-Only Mode
 
 In Ambient-Only Mode, the SoundBytes Custom plays the sound files in random
 order (avoiding immediate repeats when three or more files are present).
 
-* Connecting **any** input (`IN1`–`IN4`) to GND smoothly fades the volume up so
+* Connecting any input (`IN1`–`IN4`) to GND smoothly fades the volume up so
   the ambient audio plays through the speaker.
 * Disconnecting all inputs from GND smoothly fades the volume down to mute.
 * Even while muted, the tracks continue advancing internally so the sound is
@@ -228,10 +238,8 @@ order (avoiding immediate repeats when three or more files are present).
 
 * Place your `.wav` / `.mp3` files inside a folder named **`ambient`** in the
   root directory of the microSD card (with no sounds in `event1`–`event4`),
-  **or**
-* **Root-Directory Shortcut:** Simply drop your `.wav` / `.mp3` files directly
-  into the root directory of the microSD card with no `ambient` or `event1`–`4`
-  folders—the player will automatically treat them as Ambient-Only Mode.
+  *or*
+* Simply drop your `.wav` / `.mp3` files directly into the root directory of the microSD card with no `ambient` or `event1`–`4` folders—the player will automatically treat them as Ambient-Only Mode.
 
 ### Combined Ambient + Event Mode
 
@@ -240,28 +248,31 @@ one **`event1`**–**`event4`** folder, both run **at the same time**:
 
 * The **`ambient`** folder automatically fades in at power-up and plays
   continuously in the background—**no jumper wire is needed**.
-* Inputs **`IN1`–`IN4`** remain free to trigger **`event1`–`event4`**
-  independently, mixing those sounds right on top of the ambient background.
+* Inputs **`IN1`–`IN4`** (and/or optional **`event1SelfTrigger`–`event4SelfTrigger`**
+  settings in `config.txt`) trigger **`event1`–`event4`** independently, mixing
+  those sounds right on top of the ambient background.
 
 For example, you can put a looping river sound in `/ambient` (set to 45% in
-`config.txt` so it sits softly in the background), a cow moo in `/event1`, a
-crossing bell in `/event2`, and a train whistle in `/event3`—and trigger any
+`config.txt` so it sits softly in the background), a self-triggering cow moo in
+`/event1` (playing every 20–90 seconds on its own), a train-detector crossing
+bell in `/event2`, and a push-button train whistle in `/event3`—and play any
 combination of them simultaneously over the river.
 
 ### Event Mode (Polyphonic)
 
 Folders named **`event1`**, **`event2`**, **`event3`**, and/or **`event4`** in
 the root directory of the microSD card correspond directly to inputs **IN1**,
-**IN2**, **IN3**, and **IN4**.
+**IN2**, **IN3**, and **IN4** (and optionally to internal self-triggers
+configured via `event1SelfTrigger`–`event4SelfTrigger` in `config.txt`).
 
-All four event channels run **independently and polyphonically**:
+All four event channels run independently and polyphonically:
 
 * Triggering multiple inputs at the same time (or triggering a second input
   while another is already playing) mixes all active event sounds together
   cleanly—one event never blocks another.
 * Each event folder can use its own independent playback mode (One-Shot,
-  Continuous, or Beginning-Middle-End) and its own mix level and sensor
-  off-delay.
+  Continuous, or Beginning-Middle-End) and its own mix level, sensor off-delay,
+  and optional self-trigger settings.
 * Each individual event channel plays one voice at a time: if an event is
   re-triggered while its own sound is still playing, the re-trigger is ignored
   until that sound finishes.
@@ -271,11 +282,12 @@ All four event channels run **independently and polyphonically**:
 One-Shot Mode is the default for any event folder that contains no mode option
 file.
 
-When the input is activated (connected to GND), one randomly selected sound file
-from that event's folder plays from start to finish, regardless of how quickly
-the input is released.  Playback will not repeat automatically; to play again,
-the input must be deactivated (disconnected from GND) and reactivated once the
-sound has finished.
+When the input is activated (connected to GND) or its self-trigger fires, one
+randomly selected sound file from that event's folder plays from start to
+finish, regardless of how quickly the input is released.  Playback will not
+repeat automatically on a held physical input; to play again manually, the input
+must be deactivated (disconnected from GND) and reactivated once the sound has
+finished.
 
 ##### Option Files
 
@@ -285,16 +297,17 @@ sound has finished.
 
 #### Continuous Mode
 
-When the input is activated (connected to GND), Continuous Mode randomly picks a
-sound file from that event's folder and plays it.  As long as the input remains
-active, playback loops **seamlessly**—either repeating the same file or picking
-a new random file after each pass (depending on `shuffle.opt`).
+When the input is activated (connected to GND) or its self-trigger holds active,
+Continuous Mode randomly picks a sound file from that event's folder and plays
+it.  As long as the input remains active, playback loops **seamlessly**—either
+repeating the same file or picking a new random file after each pass (depending
+on `shuffle.opt`).
 
 When the input is deactivated:
 
 * **Without `level.opt`:** The currently playing clip finishes naturally and
   then stops.
-* **With `level.opt`:** **Only that event channel** smoothly fades out and stops
+* **With `level.opt`:** Only that event channel smoothly fades out and stops
   immediately, leaving any other playing events or ambient audio undisturbed.
 
 ##### Option Files
@@ -312,8 +325,8 @@ lead-in and lead-out—such as a locomotive whistle/horn, a bell winding up and
 ringing down, an industrial machine starting and stopping, or a train
 approaching, passing, and receding.
 
-1. When the input is activated (connected to GND), the **beginning** sound plays
-   (if present).
+1. When the input is activated (connected to GND) or its self-trigger holds
+   active, the **beginning** sound plays (if present).
 2. While the input remains active, the **middle** sound(s) loop seamlessly in a
    random order with sample-accurate transitions.
 3. Once the input is deactivated, the player transitions seamlessly into the
@@ -343,36 +356,40 @@ Required filenames inside the event folder (`.wav` or `.mp3`, case-insensitive):
 
 You can optionally place a plain-text file named **`config.txt`** in the root
 directory of the microSD card to customize silence intervals, fade speeds,
-per-folder mix volumes, and per-channel sensor off-delays.
+per-folder mix volumes, per-channel sensor off-delays, and per-channel random
+self-triggering.
 
 * Format is `key = value`, one setting per line.
-* Keys are **case-insensitive** (e.g., `ambientVolume`, `ambientvolume`, and
+* Keys are case-insensitive (e.g., `ambientVolume`, `ambientvolume`, and
   `AMBIENTVOLUME` all work).
-* Blank lines and lines starting with `#` are ignored as comments.
+* Blank lines, lines starting with `#`, and inline `#` comments are ignored.
 * Any setting omitted from `config.txt` uses its default value.
 
 ### Available Settings
 
 | Key | Default | Range / Units | Description |
 | --- | ------- | ------------- | ----------- |
-| `silenceMin` | `0` | Tenths of a second (`10` = 1.0s) | Minimum random silence pause inserted between ambient tracks. |
-| `silenceMax` | `0` | Tenths of a second (`10` = 1.0s) | Maximum random silence pause between ambient tracks.  Leave at `0` for continuous seamless ambient looping. |
-| `volumeUp` | `10` | `1`–`255` | Fade-in / volume-up smoothing rate (larger = slower fade-in). |
-| `volumeDown` | `8` | `1`–`255` | Fade-out / volume-down smoothing rate for `level.opt` and input-gated ambient (larger = slower fade-out). |
-| `ambientVolume` | `100` | `0`–`100` (%) | Relative mix level for the `/ambient` channel (perceptual curve). |
-| `event1Volume` | `100` | `0`–`100` (%) | Relative mix level for `/event1` (perceptual curve). |
-| `event2Volume` | `100` | `0`–`100` (%) | Relative mix level for `/event2` (perceptual curve). |
-| `event3Volume` | `100` | `0`–`100` (%) | Relative mix level for `/event3` (perceptual curve). |
-| `event4Volume` | `100` | `0`–`100` (%) | Relative mix level for `/event4` (perceptual curve). |
-| `event1OffDelay` | `0` | Tenths of a second (`20` = 2.0s) | How long `IN1` stays logically active after the sensor clears. |
-| `event2OffDelay` | `0` | Tenths of a second (`20` = 2.0s) | How long `IN2` stays logically active after the sensor clears. |
-| `event3OffDelay` | `0` | Tenths of a second (`20` = 2.0s) | How long `IN3` stays logically active after the sensor clears. |
-| `event4OffDelay` | `0` | Tenths of a second (`20` = 2.0s) | How long `IN4` stays logically active after the sensor clears. |
+| <span style="white-space: nowrap;">`silenceMin`</span> | `0` | Tenths of seconds (`10` = 1.0s) | Minimum random silence pause inserted between ambient tracks. |
+| <span style="white-space: nowrap;">`silenceMax`</span> | `0` | Tenths of seconds (`10` = 1.0s) | Maximum random silence pause between ambient tracks.  Leave at `0` for continuous seamless ambient looping. |
+| <span style="white-space: nowrap;">`volumeUp`</span> | `10` | `1`–`255` | Fade-in / volume-up smoothing rate (larger = slower fade-in) |
+| <span style="white-space: nowrap;">`volumeDown`</span> | `8` | `1`–`255` | Fade-out / volume-down smoothing rate for `level.opt` and input-gated ambient (larger = slower fade-out). |
+| <span style="white-space: nowrap;">`ambientVolume`</span> | `100` | `0`–`100` (%) | Relative mix level for the `/ambient` channel |
+| <span style="white-space: nowrap;">`event1Volume`</span> | `100` | `0`–`100` (%) | Relative mix level for `/event1` |
+| <span style="white-space: nowrap;">`event2Volume`</span> | `100` | `0`–`100` (%) | Relative mix level for `/event2` |
+| <span style="white-space: nowrap;">`event3Volume`</span> | `100` | `0`–`100` (%) | Relative mix level for `/event3` |
+| <span style="white-space: nowrap;">`event4Volume`</span> | `100` | `0`–`100` (%) | Relative mix level for `/event4` |
+| <span style="white-space: nowrap;">`event1OffDelay`</span> | `0` | Tenths of a second (`20` = 2.0s) | How long physical input `IN1` stays logically active after the sensor clears. |
+| <span style="white-space: nowrap;">`event2OffDelay`</span> | `0` | Tenths of a second (`20` = 2.0s) | How long physical input `IN2` stays logically active after the sensor clears. |
+| <span style="white-space: nowrap;">`event3OffDelay`</span> | `0` | Tenths of a second (`20` = 2.0s) | How long physical input `IN3` stays logically active after the sensor clears. |
+| <span style="white-space: nowrap;">`event4OffDelay`</span> | `0` | Tenths of a second (`20` = 2.0s) | How long physical input `IN4` stays logically active after the sensor clears. |
+| <span style="white-space: nowrap;">`event1SelfTrigger`</span> | *(off)* | Whole seconds: `<min>,<max>[,<hold>[,<holdMax>]]` | Automatically triggers `/event1` after a random wait between `min` and `max` seconds (with optional hold duration). |
+| <span style="white-space: nowrap;">`event2SelfTrigger`</span> | *(off)* | Whole seconds: `<min>,<max>[,<hold>[,<holdMax>]]` | Automatically triggers `/event2` after a random wait between `min` and `max` seconds (with optional hold duration). |
+| <span style="white-space: nowrap;">`event3SelfTrigger`</span> | *(off)* | Whole seconds: `<min>,<max>[,<hold>[,<holdMax>]]` | Automatically triggers `/event3` after a random wait between `min` and `max` seconds (with optional hold duration). |
+| <span style="white-space: nowrap;">`event4SelfTrigger`</span> | *(off)* | Whole seconds: `<min>,<max>[,<hold>[,<holdMax>]]` | Automatically triggers `/event4` after a random wait between `min` and `max` seconds (with optional hold duration). |
 
 ### Per-Folder Volume Mixing
 
-The `ambientVolume` and `event1Volume`–`event4Volume` settings use a
-**perceptual audio curve** so numbers feel natural to the human ear:
+The `ambientVolume` and `event1Volume`–`event4Volume` settings use a perceptual audio curve so numbers feel natural to the human ear:
 
 * **`100`** — Full volume (`0 dB`)
 * **`70`** — Noticeably softer (`-6 dB`)
@@ -381,33 +398,76 @@ The `ambientVolume` and `event1Volume`–`event4Volume` settings use a
 * **`30`** — Quiet background (`-21 dB`)
 * **`0`** — Muted
 
-### Sensor Off-Delay (Bridging Railcar Gaps)
+### Sensor Off-Delay
 
-Optical train detectors (such as the TrainSpotter or ATOM) can briefly drop out
-in the open gaps between freight cars as a train passes.  Setting
-`event1OffDelay`–`event4OffDelay` (in tenths of a second) holds that input
-active across brief gaps:
+Optical and current-based train detectors (such as the TrainSpotter or ATOM) can briefly drop out, or other input types can briefly glitch where you really want continuous playback.  Setting
+`event1OffDelay`–`event4OffDelay` (in tenths of a second) holds that physical input active across brief gaps:
 
-* In **Continuous** and **BME** modes, the sound keeps playing smoothly through
+* In *Continuous* and *BME* modes, the sound keeps playing smoothly through
   the entire train and only ends/fades out once the sensor stays clear for the
   full off-delay after the last car passes.
-* In **One-Shot** mode, it prevents the sound from falsely re-triggering on car
+* In *One-Shot* mode, it prevents the sound from falsely re-triggering on car
   gaps while a train is still passing over the sensor.
-* In **Ambient-Only** mode, it keeps ambient unmuted across brief dropouts on
+* In *Ambient-Only* mode, it keeps ambient unmuted across brief dropouts on
   that input.
+
+### Self-Triggering
+
+If you want one or more event channels to fire automatically without external
+switches or sensors, add an `event1SelfTrigger` through `event4SelfTrigger` line
+in `config.txt`.  Unlike `silenceMin`/`silenceMax` and `eventNOffDelay`, all
+self-trigger values are specified in full seconds (comma-separated):
+
+| Format | Behavior |
+| ------ | -------- |
+| `eventNSelfTrigger = <min>, <max>` | **Momentary trigger** (ideal for **One-Shot** mode).  Waits a random time between `min` and `max` seconds, then triggers the event once. If `min` and `max` are the same, waits exactly that number of seconds. |
+| `eventNSelfTrigger = <min>, <max>, <onMin>, <onMax>` | **Continuous trigger** (ideal for **Continuous** or **BME** mode).  Waits a random time between `min` and `max` seconds, then holds the channel active for a random time between `onMin` and `onMax` seconds. If `min` and `max` are the same, waits exactly that number of seconds. If `onMin` and `onMax` are the same, triggers playback for exactly that number of seconds.|
+
+**How self-triggering behaves:**
+
+* *Works alongside physical inputs:* When `eventNSelfTrigger` is configured,
+  *either* the internal random timer or the physical input (`IN1`–`IN4`) will
+  trigger the channel:
+  * Activating the physical input during a random wait plays the event
+    immediately and starts a fresh random wait once playback finishes.
+  * Activating the physical input during an active self-trigger hold seamlessly
+    keeps the channel active until the physical input releases (plus any
+    configured `eventNOffDelay`).
+* *Wait measured between plays:* At power-up, each configured channel waits an
+  initial random interval (`min`–`max` seconds) before its first trigger so all
+  channels do not fire simultaneously on startup.  After playback finishes
+  (including any Continuous fade-out or BME `end` sound) and the physical input
+  is clear, the next random wait begins.
+* *Sub-second randomization & fixed intervals:* Random waits and random holds
+  are chosen smoothly down to millisecond resolution between the configured min
+  and max seconds.  Setting `min` equal to `max` (for example,
+  `event1SelfTrigger = 30, 30`) uses a fixed 30-second wait between plays.
+* *Independent of `eventNOffDelay`:* Any configured `eventNOffDelay` applies
+  only to the physical input and is not added on top of a self-trigger's
+  `<hold>` duration.
+* *Empty folders ignored:* Self-triggering is ignored for any event folder
+  that contains no valid audio files (and does not affect Ambient-Only Mode).
 
 ### Example `config.txt`
 
 ```ini
-# Soft continuous river in /ambient, louder triggered sounds on events
+# Soft continuous river in /ambient, balanced event channels on top
 ambientVolume = 45
 event1Volume = 85
 event2Volume = 100
 event3Volume = 75
+event4Volume = 80
 
 # Bridge gaps between railcars on optical detectors connected to IN2 and IN3
 event2OffDelay = 20    # 2.0 seconds
 event3OffDelay = 15    # 1.5 seconds
+
+# Internal random self-triggering (values in whole seconds)
+# Physical inputs IN1-IN4 still work alongside self-triggering
+event1SelfTrigger = 15, 60           # One-Shot: trigger every 15-60s
+event2SelfTrigger = 30, 30           # One-Shot: trigger every 30 seconds exactly
+event3SelfTrigger = 30, 120, 5       # Continuous/BME: every 30-120s, hold 5s
+event4SelfTrigger = 45, 180, 3, 10   # Continuous/BME: every 45-180s, hold 3-10s
 
 # Gentle fade-in and fade-out for level.opt / ambient mute
 volumeUp = 10
@@ -444,6 +504,8 @@ The firmware for the SND-PLAYER is free software: you can redistribute it and/or
 modify it under the terms of the GNU General Public License as published by the
 Free Software Foundation, either
 [version 3 of the License](http://www.gnu.org/licenses/gpl.html), or any later
-version.  Firmware for the snd-player can be found in the
+version (with a GPLv3 Section 7 linking exception for the RealNetworks Helix MP3
+decoder; see `THIRD_PARTY_LICENSES.md` in the repository for full third-party
+attributions).  Firmware for the snd-player can be found in the
 [snd-player](https://github.com/IowaScaledEngineering/snd-player) project on
 GitHub.
