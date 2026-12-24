@@ -63,7 +63,7 @@ diamond, adding some variety to the operations.
 * Simple plug-and-play compatibility with most Atlas HO and N scale signals
 * 5V output for powering fixed aspect heads, such as red signals on the non-operational crossing track
 * Includes control board and TrainSpotter optical detector(s)
-* Powered from 6V to 24V DC, AC, or DCC power.
+* Powered from 6V to 24V DC or DCC power.
 
 ### Typical Applications
 
@@ -161,7 +161,7 @@ empty.  Do not use the **5V** terminal for these switches.
 
 ### Step 4 - Connect Power
 
-Connect power to the board - it requires 6V to 24V of DC, AC, or DCC power. 
+Connect power to the board - it requires 6V to 24V of DC or DCC power. 
 This power can come from a dedicated power supply, an accessory power bus,
 or from the track bus directly (but before any block detectors).
 
@@ -379,7 +379,7 @@ against overcurrent that will destroy the LEDs.
 
 ## Specifications
 
-**Input Power:**  6 to 24 volts DC, AC, or DCC  
+**Input Power:**  6 to 24 volts DC or DCC  
 **Input Supply Current:**  25 milliamps @ 12V (typical)  
 **Size:**  3.75"(L) x 2.25"(W) x 0.5"(H) (main board)
 
