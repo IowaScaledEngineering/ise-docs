@@ -7,7 +7,7 @@ Every railroad has its own style of trackside defect detector—from terse "talk
 
 The Talking Defect Detector supports three levels of customization so you can go as simple or as prototype-specific as you like:
 
-1. **Built-in LCD menus** — Adjust location, scale, speed, temperature, defect rates, audio effects, and which facts are spoken, all from the fascia display with no computer required.
+1. **Built-in LCD menus** — Adjust location, scale, speed, temperature, defect rates, audio effects, and which elements are spoken, all from the fascia display with no computer required.
 2. **Custom voices on a microSD card** — Swap in additional voices from Iowa Scaled Engineering or record your own custom voice and vocabulary words.
 3. **Full message & defect scripting via `config.txt`** — Take complete control over exact phrasing, custom railroad/location names, custom tone patterns, and your own defect types.
 

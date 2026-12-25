@@ -402,7 +402,8 @@ Simulates an occasional random **"integrity failure"** (self-test failure) on a 
 
 ![Include Milepost example toggle](img/lcd-msg-include-example.png){width="380px"}
 
-These eight switches (each using a similar **ON** / **OFF** screen shown above) let you customize which facts are spoken in built-in messages (and shown on the summary display):
+These eight switches (each using a similar **ON** / **OFF** screen shown above) let you customize which
+elements are spoken in built-in messages (and shown on the summary display):
 
 | Menu Option | Default | What It Controls |
 | :--- | :--- | :--- |
