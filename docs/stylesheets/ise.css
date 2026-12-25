@@ -49,3 +49,130 @@
 .video-container iframe {
     height: 100% !important;
 }
+
+/* Talking Defect Detector — Interactive Defect Rate Calculator (sim.md) */
+.defect-sim {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+@media (max-width: 768px) {
+    .defect-sim {
+        grid-template-columns: 1fr;
+    }
+}
+
+.defect-sim__panel {
+    background: var(--md-default-bg-color);
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.defect-sim__panel h3 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+.defect-sim__group {
+    margin-bottom: 1rem;
+}
+
+.defect-sim__group > label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.defect-sim input[type="number"] {
+    width: 100%;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--md-default-fg-color--lighter);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+    background: var(--md-default-bg-color);
+    color: var(--md-default-fg-color);
+}
+
+.defect-sim__hint {
+    font-size: 0.75rem;
+    color: var(--md-default-fg-color--light);
+    margin-top: 0.25rem;
+}
+
+.defect-sim__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.6rem 0 0.9rem;
+}
+
+.defect-sim__btn {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--md-primary-fg-color);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--md-primary-fg-color);
+    cursor: pointer;
+    transition: background-color 120ms, color 120ms;
+}
+
+.defect-sim__btn:hover {
+    background: var(--md-primary-fg-color);
+    color: var(--md-primary-bg-color);
+}
+
+.defect-sim__row {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 0.45rem;
+}
+
+.defect-sim__defect-label {
+    font-size: 0.8rem;
+}
+
+.defect-sim__stat {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--md-primary-fg-color);
+    margin-top: 0.15rem;
+}
+
+.defect-sim__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+}
+
+.defect-sim__table th,
+.defect-sim__table td {
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.defect-sim__table th:last-child,
+.defect-sim__table td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.defect-sim__table th {
+    font-weight: 600;
+    color: var(--md-default-fg-color--light);
+}
+
+.defect-sim__total-row td {
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.04);
+}

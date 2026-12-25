@@ -83,3 +83,6 @@ markdown_extensions:
   
 extra_css:
   - stylesheets/ise.css
+
+extra_javascript:
+  - javascripts/defect-sim.js

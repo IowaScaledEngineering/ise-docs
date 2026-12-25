@@ -47,7 +47,7 @@ Under the [Messages](menu-ref.md#messages) menu, you can shape the built-in broa
 
 ### Tuning Defect & Integrity Failure Rates
 
-Each of the six built-in defects—**Hot Journal**, **Hot Wheel**, **High Impact Wheel**, **Dragging Equip**, **High Load**, and **Wide Load**—can be turned on or off with its own **Axle Rate** (`1` defect per `N` axles) under [Defects](menu-ref.md#defects). Random **"integrity failure"** faults can also be enabled or adjusted per train under [Messages → Random Integrity](menu-ref.md#random-integrity).
+Each of the six built-in defects—**Hot Journal**, **Hot Wheel**, **High Impact Wheel**, **Dragging Equip**, **High Load**, and **Wide Load**—can be turned on or off with its own **Axle Rate** (`1` defect per `N` axles) under [Defects](menu-ref.md#defects). Random **"integrity failure"** faults can also be enabled or adjusted per train under [Messages → Random Integrity](menu-ref.md#random-integrity). To preview how different axle rates combine across your typical train length, try the interactive [Defect Simulation](sim.md) calculator.
 
 Here are two common starting recipes:
 

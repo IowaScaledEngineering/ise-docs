@@ -33,7 +33,7 @@ During normal operation, the detector sits on the Home screen. It acts as both a
 
 ### Announcement & Summary Screens
 
-When the detector speaks an alert or a train finishes passing, the top three lines switch to show the announcement summary—typically the track name, result (such as `NO DEFECTS`, `DEFECT DETECTED!`, `Hot Journal`, `TRAIN TOO SLOW`, `INTEGRITY FAILURE`, or `DETECTOR BLOCKED`), and the measured axle count, speed, or length.
+When the detector speaks an alert or a train finishes passing, the top three lines switch to show the announcement summary—typically the track name, result (such as `NO DEFECTS`, `DEFECT DETECTED!`, `Hot Journal`, `TRAIN TOO SLOW`, `INTEGRITY FAILURE`, or `DETECTOR BLOCKED`), and the measured axle count, speed, and/or length.
 
 ![Home screen showing clean exit summary](img/lcd-home-summary.png){width="380px"} ![Home screen showing defect summary](img/lcd-home-defect.png){width="380px"}
 
@@ -296,11 +296,11 @@ The six built-in defects and their defaults are:
 
 Inside each defect submenu you will find:
 
-* **\<Defect\> Enable (`On` / `Off`):** Turns that defect type on or off.
+* **Enable** (for example, *Hot Journal Enable*, *Hot Wheel Enable*, etc. — `On` / `Off`): Turns that defect type on or off.
 * **Axle Rate (`1` to `999999`):** *(Only visible when the defect is enabled.)* Sets the average rate as **1 defect per N axles** (setting `0` automatically clamps to `1`).
 
 !!! tip "How Axle Rates Translate to Your Trains"
-    Each axle that passes rolls an independent chance of `1 / Axle Rate` for each enabled defect (rarest defects are checked first, and at most one defect triggers on any single axle). With the four default defects enabled (`125`, `125`, `150`, `250`), a typical 25-car train (100 axles) has a relatively high chance of flagging a defect—great for demonstration and testing. For more realistic operating sessions where defects are rare surprises, increase the axle rates (for example, `1000` to `5000`).
+    Each axle that passes rolls an independent chance of `1 / Axle Rate` for each enabled defect (rarest defects are checked first, and at most one defect triggers on any single axle). With the four default defects enabled (`125`, `125`, `150`, `250`), a typical 25-car train (100 axles) has a relatively high chance of flagging a defect—great for demonstration and testing. For more realistic operating sessions where defects are rare surprises, increase the axle rates (for example, `1000` to `5000`). You can test different combinations using the interactive [Defect Simulation](sim.md) calculator.
 
 ---
 

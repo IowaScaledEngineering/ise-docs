@@ -2,4 +2,5 @@ nav:
   - manual.md
   - menu-ref.md
   - custom.md
+  - sim.md
   - ...
