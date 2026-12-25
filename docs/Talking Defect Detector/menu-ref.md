@@ -7,10 +7,13 @@ The Talking Defect Detector is controlled and configured using the four pushbutt
 
 ### Basic Navigation Tips
 
-* **Scrolling lists:** Press **UP** and **DOWN** to move the `>` cursor, **SLCT** to open the highlighted item, and **BACK** to return to the previous menu.
+* **Scrolling menus:** Press **UP** and **DOWN** to move the `>` cursor, **SLCT** to open the highlighted menu, and **BACK** to return to the previous menu.
+* **Option lists:** Multi-choice settings (such as Track Name, Direction Name, Rail Names, Ordinal Type, and Vocab Select) show a `[*]` next to the active choice. Press **UP** and **DOWN** to move the selection, then press **SAVE** or **CNCL**.
+* **Two-choice toggles:** On/Off and A/B settings (such as **ON**/**OFF**, **MPH**/**KPH**, **°F**/**°C**, or **REAL**/**SIM**) display both options with `[*]` next to the current selection. Press either of the left two buttons—labeled directly with the two choices—to pick an option, then press **SAVE** or **CNCL**.
+* **Number dials & percentage bars:** Settings with a single numeric value or bar (such as Minimum Axles, Minimum Speed, Temperature bounds, Timing values, Backlight Level, and Audio levels) use **--** and **++** to step the value down or up. Press **SAVE** or **CNCL** when finished *(Audio Volume, White Noise, and Popcorn Noise take effect immediately and save automatically when you press **BACK**)*.
+* **Digit thumbwheels:** Large numbers (such as Milepost, Speed Scale, and Defect Axle Rates) use a thumbwheel with a `^` cursor beneath the active digit. Press **++** to increment that digit (0 through 9, wrapping around) and **>>** to move the cursor to the next digit. Leading zeros are shown as blank spaces until set.
 * **Saving vs. canceling:** Most setting screens show **SAVE** and **CNCL**. Pressing **SAVE** stores your change permanently in onboard memory; pressing **CNCL** exits without changing anything.
 * **Press and hold:** Holding down adjustment keys (**UP**, **DOWN**, **++**, or **--**) for 1 second begins auto-repeating. Continuing to hold for 3 seconds switches to fast repeat so you can quickly move across wide number ranges.
-* **Digit thumbwheels:** Large numbers (such as Milepost, Speed Scale, and Defect Axle Rates) use a thumbwheel with a `^` cursor beneath the active digit. Press **++** to increment that digit (0 through 9, wrapping around) and **>>** to move the cursor to the next digit. Leading zeros are shown as blank spaces until set.
 
 !!! info "Menus Hidden by `config.txt`"
     If you use an optional microSD card with a `config.txt` file, any settings controlled by `config.txt` are automatically hidden from the LCD menus so the two cannot conflict. See the [Customization Guide](custom.md) for details.
@@ -33,7 +36,7 @@ During normal operation, the detector sits on the Home screen. It acts as both a
 
 ### Announcement & Summary Screens
 
-When the detector speaks an alert or a train finishes passing, the top three lines switch to show the announcement summary—typically the track name, result (such as `NO DEFECTS`, `DEFECT DETECTED!`, `Hot Journal`, `TRAIN TOO SLOW`, `INTEGRITY FAILURE`, or `DETECTOR BLOCKED`), and the measured axle count, speed, and/or length.
+When the detector speaks an alert or a train finishes passing, the top three lines switch to show the announcement summary—typically the track name, result (such as `NO DEFECTS`, `DEFECT DETECTED!`, etc.), and the measured axle count, speed, and/or length.
 
 ![Home screen showing clean exit summary](img/lcd-home-summary.png){width="380px"} ![Home screen showing defect summary](img/lcd-home-defect.png){width="380px"}
 
@@ -50,7 +53,7 @@ The summary stays on screen while the announcement plays and remains visible for
 
 ## Main Menu
 
-Pressing **MENU** from the Home screen opens the Main Menu. Menus are listed in the order they appear on the screen:
+Pressing **MENU** from the Home screen opens the Main Menu. Menus are listed below in the order they appear on the screen:
 
 ![Main Menu](img/lcd-main-menu.png){width="380px"}
 
@@ -86,11 +89,13 @@ For example, setting `346.9` causes the detector to announce *"milepost three fo
 
 ## Track
 
-![Track menu](img/lcd-track-menu.png){width="380px"} ![Track A Name selector](img/lcd-track-name.png){width="380px"}
+![Track menu](img/lcd-track-menu.png){width="380px"}
 
 Assigns the spoken and displayed names for the two detector track channels (**Track A** and **Track B**). If you are only monitoring a single track, you only need to set **Track A Name** (or turn off track name announcements completely under [Messages → Message Field Toggles](#message-field-toggles)).
 
 ### Track A Name & Track B Name
+
+![Track A Name selector](img/lcd-track-name.png){width="380px"}
 
 Choose from the built-in track names:
 
@@ -103,17 +108,19 @@ Choose from the built-in track names:
 * `East Track`
 * `West Track`
 
-*(Need a custom track name like "Siding" or "Branch"? You can override these in `config.txt`—see the [Customization Guide](custom.md#customizing-with-configtxt).)*
+*(Need a custom track name? You can override these in `config.txt` — see the [Customization Guide](custom.md#customizing-with-configtxt).)*
 
 ---
 
 ## Axles
 
-![Axles menu](img/lcd-axles-menu.png){width="380px"} ![Minimum Axles setting](img/lcd-axles-min.png){width="380px"}
+![Axles menu](img/lcd-axles-menu.png){width="380px"}
 
 Controls how many axles are required before the detector triggers an entrance broadcast or accepts a train as a valid pass.
 
 ### Minimum Axles
+
+![Minimum Axles setting](img/lcd-axles-min.png){width="380px"}
 
 The minimum total number of axles a train must have to complete a normal pass. If a train finishes passing the detector with fewer than this many axles, the detector announces an **integrity failure** instead of a normal exit summary.
 
@@ -124,7 +131,9 @@ For example, with the default of `8`, a single 4-axle locomotive running light w
 
 ### Entrance Axles
 
-The number of axles that must pass before the detector decides a real train has arrived and speaks the entrance announcement. Requiring several axles prevents a stray hand, a single bumped car, or a momentary shadow from falsely triggering the detector.
+![Entrance Axles setting](img/lcd-axles-entrance.png){width="380px"}
+
+The number of axles that must pass before the detector decides a real train has arrived and speaks the entrance announcement. Requiring several axles prevents a stray hand or other momentary blocking of the axle counter from falsely triggering the detector.
 
 * **Range:** `0` to `10`
 * **Default:** `4`
@@ -161,18 +170,18 @@ Common scale ratios:
 
 | Model Scale | Speed Scale Setting |
 | :--- | :--- |
-| Z | `220.0` |
 | N | `160.0` |
 | TT | `120.0` |
 | HO | `87.1` |
 | S | `64.0` |
 | O (US 1:48) | `48.0` |
-| G (1:22.5) | `22.5` |
 
 !!! tip "Fine-Tuning Speed Calibration"
-    The speed calculation assumes the standard 1-inch spacing between the two axle counter sensors. If your sensors are mounted slightly closer or farther apart, you can adjust **Speed Scale** slightly up or down to dial in exact speed readings.
+    The speed calculation reports the actual measured speed.  If you want to "scale" that speed to better match the prototyp you are modeling, you can adjust **Speed Scale** up or down to dial in exact speed readings.
 
 ### Enter/Exit
+
+![Enter/Exit speed setting](img/lcd-speed-enter-exit.png){width="380px"}
 
 Chooses *when* the detector measures the speed it reports and checks against **Minimum Speed**:
 
@@ -192,6 +201,8 @@ Set this to `0` if you run slow switching moves past the detector and never want
 
 ### Too Slow Reporting
 
+![Too Slow Reporting setting](img/lcd-speed-too-slow.png){width="380px"}
+
 Controls how a *"train too slow"* condition is announced:
 
 * **Standalone (`STND`):** *(default)* Immediately broadcasts a standalone *"train too slow"* announcement (skipping the normal exit broadcast) and waits for the train to clear the detector.
@@ -201,7 +212,7 @@ Controls how a *"train too slow"* condition is announced:
 
 ## Direction
 
-![Direction menu](img/lcd-direction-menu.png){width="380px"} ![Trigger Dir 1 Only](img/lcd-direction-trigger.png){width="380px"}
+![Direction menu](img/lcd-direction-menu.png){width="380px"}
 
 Names the two travel directions and optionally restricts the detector to only trigger for trains moving in one direction.
 
@@ -211,6 +222,8 @@ The detector automatically determines travel direction from which of the two axl
 * **Direction 2:** Train passes sensor 2 first, then sensor 1 (`A2 → A1` or `B2 → B1`).
 
 ### Direction 1 Name & Direction 2 Name
+
+![Direction 1 Name selector](img/lcd-direction-name.png){width="380px"}
 
 Choose from the built-in direction names:
 
@@ -225,10 +238,12 @@ Choose from the built-in direction names:
 
 ### Trigger Dir 1 Only & Trigger Dir 2 Only
 
+![Trigger Dir 1 Only](img/lcd-direction-trigger.png){width="380px"}
+
 * **Options:** `On` / `Off`
 * **Default:** `Off` (both)
 
-When both are **Off**, trains traveling in either direction trigger the detector. Turning **Trigger Dir 1 Only** on ignores trains moving in Direction 2 (and automatically turns **Trigger Dir 2 Only** off, since the two are mutually exclusive). This is handy on directional double track or when a detector is positioned near a yard lead where you only want outbound trains inspected.
+When both are **Off**, trains traveling in either direction trigger the detector. Turning **Trigger Dir 1 Only** on ignores trains moving in Direction 2 (and automatically turns **Trigger Dir 2 Only** off, since the two are mutually exclusive). This is handy on directional double track or when a detector is positioned near a yard lead where you only want trains in one direction to trigger the detector.
 
 ---
 
@@ -249,11 +264,13 @@ When a defect is triggered, the detector randomly picks one of the two rails fro
 
 ## Temperature
 
-![Temperature menu](img/lcd-temp-menu.png){width="380px"} ![Temperature Units](img/lcd-temp-units.png){width="380px"}
+![Temperature menu](img/lcd-temp-menu.png){width="380px"}
 
 Configures the ambient temperature shown on the Home screen and spoken in exit announcements.
 
 ### Units
+
+![Temperature Units](img/lcd-temp-units.png){width="380px"}
 
 Selects **Fahrenheit (`°F`)** or **Celsius (`°C`)**.
 
@@ -261,12 +278,14 @@ Selects **Fahrenheit (`°F`)** or **Celsius (`°C`)**.
 
 ### Real/Simulated
 
-* **Real (`REAL`):** *(default)* Reads the actual room temperature from the on-board `TMP1075` temperature sensor every 10 seconds.
+![Real/Simulated temperature mode](img/lcd-temp-type.png){width="380px"}
+
+* **Real (`REAL`):** *(default)* Reads the actual room temperature from the on-board temperature sensor.
 * **Simulated (`SIM`):** Generates a realistic, slowly drifting random temperature between **Minimum Temp** and **Maximum Temp**. Useful if your layout is set in winter in the Rockies while your train room is a cozy 70 °F!
 
 ### Minimum Temp & Maximum Temp
 
-![Minimum Temp](img/lcd-temp-min.png){width="380px"}
+![Minimum Temp](img/lcd-temp-min.png){width="380px"} ![Maximum Temp](img/lcd-temp-max.png){width="380px"}
 
 *(Only visible when **Real/Simulated** is set to **Simulated**.)*
 
@@ -275,11 +294,14 @@ Sets the lower and upper bounds for the simulated temperature. The detector smoo
 * **Range:** `-99 °F` to `150 °F` (or `-99 °C` to `150 °C`)
 * **Defaults:** `50 °F` (minimum) and `70 °F` (maximum)
 
+!!! info "Simulated Temperature Drift Rate"
+    In **Simulated** mode, the detector picks a new random target temperature within your min/max range every **5 minutes** and nudges the reading smoothly toward that target every **10 seconds** (covering roughly half the change in about 1 minute and settling near the new target by the end of the 5-minute window). Trains running a few minutes apart will see steady or gently changing temperatures, while over the course of an operating session the temperature will wander naturally across your chosen range. Changing **Minimum Temp** or **Maximum Temp** (or switching into **Simulated** mode) immediately picks a fresh starting value inside the new bounds.
+
 ---
 
 ## Defects
 
-![Defects menu](img/lcd-defects-menu.png){width="380px"} ![Defect Axle Rate](img/lcd-defect-rate.png){width="380px"}
+![Defects menu](img/lcd-defects-menu.png){width="380px"}
 
 Enables or disables each of the six built-in defect types and sets how frequently each defect randomly occurs.
 
@@ -296,8 +318,15 @@ The six built-in defects and their defaults are:
 
 Inside each defect submenu you will find:
 
+![Hot Journal submenu](img/lcd-defect-submenu.png){width="380px"}
+
 * **Enable** (for example, *Hot Journal Enable*, *Hot Wheel Enable*, etc. — `On` / `Off`): Turns that defect type on or off.
+
+    ![Hot Journal Enable](img/lcd-defect-enable.png){width="380px"}
+
 * **Axle Rate (`1` to `999999`):** *(Only visible when the defect is enabled.)* Sets the average rate as **1 defect per N axles** (setting `0` automatically clamps to `1`).
+
+    ![Defect Axle Rate](img/lcd-defect-rate.png){width="380px"}
 
 !!! tip "How Axle Rates Translate to Your Trains"
     Each axle that passes rolls an independent chance of `1 / Axle Rate` for each enabled defect (rarest defects are checked first, and at most one defect triggers on any single axle). With the four default defects enabled (`125`, `125`, `150`, `250`), a typical 25-car train (100 axles) has a relatively high chance of flagging a defect—great for demonstration and testing. For more realistic operating sessions where defects are rare surprises, increase the axle rates (for example, `1000` to `5000`). You can test different combinations using the interactive [Defect Simulation](sim.md) calculator.
@@ -312,12 +341,16 @@ Controls which announcements the detector speaks and which pieces of information
 
 ### Entrance Message
 
+![Entrance Message setting](img/lcd-msg-entrance.png){width="380px"}
+
 * **Options:** `On` / `Off`
 * **Default:** `On`
 
 When **On**, the detector announces the train's arrival once **Entrance Axles** have passed (for example: *"Equipment Defect Detector, milepost 3 4 6 point 9, Track 1, Eastbound"*). Turn **Off** for detectors that stay silent until the train clears.
 
 ### Live Defect Msgs
+
+![Live Defect Msgs setting](img/lcd-msg-live-defect.png){width="380px"}
 
 * **Options:** `On` / `Off`
 * **Default:** `On`
@@ -326,13 +359,21 @@ When **On**, the detector plays a warning tone and immediately announces each de
 
 ### Exit Message
 
-![Exit Message submenu](img/lcd-exit-message-menu.png){width="380px"} ![Ordinal Type](img/lcd-ordinal-type.png){width="380px"}
+![Exit Message submenu](img/lcd-exit-message-menu.png){width="380px"}
 
 Configures how exit announcements behave:
 
 * **Talk Defect Only (`On` / `Off`, default `Off`):** When **On**, clean trains with no defects are completely silent on exit—the detector only speaks if a defect (or error condition) occurs. Many modern railroads run "talk on defect" detectors to reduce radio chatter.
+
+    ![Talk Defect Only setting](img/lcd-msg-talk-defect-only.png){width="380px"}
+
 * **Max Defects (`1` to `9` defects, default `3`):** Maximum number of individual defects read out in the exit message. If more defects than this occur on a single train, the detector appends *"excessive alarms"* rather than listing every remaining defect.
+
+    ![Max Defects setting](img/lcd-msg-max-defects.png){width="380px"}
+
 * **Ordinal Type (default `1st Alarm`):** Sets the prefix spoken before each defect in the exit summary:
+
+    ![Ordinal Type](img/lcd-ordinal-type.png){width="380px"}
 
 | Setting | Example Spoken Output |
 | :--- | :--- |
@@ -345,14 +386,23 @@ Configures how exit announcements behave:
 
 ### Random Integrity
 
+![Random Integrity submenu](img/lcd-msg-integrity-menu.png){width="380px"}
+
 Simulates an occasional random **"integrity failure"** (self-test failure) on a train—just like real trackside detectors that occasionally fault out and require crews to inspect or treat the detector as failed.
 
 * **Integrity Enable (`On` / `Off`, default `On`):** Enables or disables random integrity failures.
+
+    ![Integrity Enable setting](img/lcd-msg-integrity-en.png){width="380px"}
+
 * **Train Rate (`1` to `999999`, default `100`):** *(Only visible when enabled.)* Sets the average rate as **1 failure per N trains**.
+
+    ![Integrity Train Rate setting](img/lcd-msg-integrity-rate.png){width="380px"}
 
 ### Message Field Toggles
 
-These eight switches let you customize which facts are spoken in built-in messages (and shown on the summary display):
+![Include Milepost example toggle](img/lcd-msg-include-example.png){width="380px"}
+
+These eight switches (each using a similar **ON** / **OFF** screen shown above) let you customize which facts are spoken in built-in messages (and shown on the summary display):
 
 | Menu Option | Default | What It Controls |
 | :--- | :--- | :--- |
@@ -360,7 +410,7 @@ These eight switches let you customize which facts are spoken in built-in messag
 | **Include Track Name** | `On` | Adds the track name (e.g., *"Track 1"*). Turn off for single-track lines if desired. |
 | **Include Axle Count** | `On` | Reports *"total axles ..."* on exit and specific *"axle ..."* numbers on defects. |
 | **Include Speed** | `On` | Reports *"train speed ..."* on exit. |
-| **Include Length** | `Off` | Reports estimated *"length ..."* (in feet for MPH, meters for KPH) on exit. |
+| **Include Length** | `Off` | Reports estimated *"length ..."* on exit. |
 | **Include Direction** | `On` | Adds travel direction (e.g., *"Eastbound"*) to announcements. |
 | **Include Rail Name** | `On` | Adds rail side (e.g., *"Left Rail"*) to defect alerts and details. |
 | **Include Temp** | `On` | Adds *"temperature 7 2 degrees"* to exit announcements. |
@@ -369,13 +419,15 @@ These eight switches let you customize which facts are spoken in built-in messag
 
 ## Timing
 
-![Timing menu](img/lcd-timing-menu.png){width="380px"} ![Detector Timeout](img/lcd-detector-timeout.png){width="380px"}
+![Timing menu](img/lcd-timing-menu.png){width="380px"}
 
 Adjusts the timeouts that determine when a train has finished passing, how long summary screens remain visible, and how long a broadcast can be repeated.
 
 ### Detector Timeout
 
-How many seconds of quiet (no new axles passing, and track occupancy clear if connected) the detector waits before deciding the rear of the train has passed and speaking the exit announcement.
+![Detector Timeout](img/lcd-detector-timeout.png){width="380px"}
+
+How many seconds of quiet (no new axles passing, and IR track occupancy clear if connected) the detector waits before deciding the rear of the train has passed and speaking the exit announcement.
 
 * **Range:** `2 sec` to `30 sec`
 * **Default:** `5 sec`
@@ -384,12 +436,16 @@ Increase this if you run very slow trains with long cars (such as 89-foot auto r
 
 ### Summary Disp Time
 
+![Summary Disp Time](img/lcd-summary-disp-time.png){width="380px"}
+
 How many seconds the last announcement summary (such as `NO DEFECTS` or `DEFECT DETECTED!`) remains displayed on the Home screen *after* the spoken audio finishes, before returning to `STANDBY`.
 
 * **Range:** `2 sec` to `60 sec`
 * **Default:** `7 sec`
 
 ### Msg Repeat Timeout
+
+![Msg Repeat Timeout](img/lcd-msg-repeat-timeout.png){width="380px"}
 
 How many seconds the **RPT** button remains available on the Home screen after the summary screen finishes and returns to `STANDBY` (or `ACTIVE`). Once this timer expires, the **RPT** prompt disappears until the next announcement.
 
@@ -406,7 +462,7 @@ Controls speaker volume, realistic radio static effects, and which voice vocabul
 
 ### Audio Volume
 
-![Audio Volume at 75%](img/lcd-audio-volume.png){width="380px"} ![Audio Volume Boost at 125%](img/lcd-audio-volume-boost.png){width="380px"}
+![Audio Volume at 75%](img/lcd-audio-volume.png){width="380px"}
 
 Adjusts the speaker output volume in real time (changes take effect immediately as you press **--** or **++**, and are saved automatically when you press **BACK**).
 
@@ -415,14 +471,20 @@ Adjusts the speaker output volume in real time (changes take effect immediately 
 
 Values above `100%` apply digital boost (useful for quiet custom voice recordings or noisy layout rooms) and display exclamation marks (`! 125% !`) to warn that excessive boost on loud recordings may cause distortion/clipping.
 
+![Audio Volume Boost at 125%](img/lcd-audio-volume-boost.png){width="380px"}
+
 ### White Noise
 
-Adds continuous background radio hiss/static behind spoken announcements to simulate listening over a VHF railroad radio scanner.
+![White Noise setting](img/lcd-audio-white-noise.png){width="380px"}
+
+Adds continuous background radio hiss/static behind spoken announcements to simulate listening over a railroad radio or scanner.
 
 * **Range:** `0%` to `100%` (in `10%` steps)
 * **Default:** `0%` (off)
 
 ### Popcorn Noise
+
+![Popcorn Noise setting](img/lcd-audio-popcorn.png){width="380px"}
 
 Adds random crackles and pops to the radio audio for a weaker, fringe-reception scanner feel.
 
@@ -450,12 +512,16 @@ Configures display preferences, auxiliary relay timing, and sensor debounce filt
 
 ### Milepost Display
 
+![Milepost Display setting](img/lcd-sys-milepost-disp.png){width="380px"}
+
 * **Options:** `On` / `Off`
 * **Default:** `On`
 
 Shows or hides the milepost on the top line of the Home screen. *(This only affects the LCD; spoken milepost announcements are controlled separately in [Messages → Message Field Toggles](#message-field-toggles).)*
 
 ### Temp Display
+
+![Temp Display setting](img/lcd-sys-temp-disp.png){width="380px"}
 
 * **Options:** `On` / `Off`
 * **Default:** `On`
@@ -473,19 +539,27 @@ Adjusts the brightness of the LCD backlight with live preview as you press **--*
 
 ### PTT Delay
 
-Sets the push-to-talk (PTT) lead-in delay before audio begins speaking. Whenever the detector is about to transmit a message, it closes the on-board auxiliary (`AUX`) relay, waits **PTT Delay**, speaks the announcement, and then releases the relay. This gives an external FRS/GMRS radio transmitter or PA amplifier time to key up cleanly without clipping the first word.
+![PTT Delay setting](img/lcd-sys-ptt-delay.png){width="380px"}
+
+Sets the push-to-talk (PTT) lead-in delay before audio begins speaking. Whenever the detector is about to transmit a message, it closes the on-board auxiliary (`AUX`) relay, waits **PTT Delay**, speaks the announcement, and then releases the relay. This gives an external FRS/GMRS radio transmitter time to key up cleanly without clipping the first word.
 
 * **Range:** `0 ms` to `3000 ms` (in `100 ms` steps)
 * **Default:** `200 ms`
 
 ### Min Axle Time
 
-Sets the minimum time required between consecutive axle pulses on the same sensor before the next pulse is counted as a new axle. This filters out optical chatter, shiny wheel spokes, or electrical bounce that could otherwise cause double-counting.
+Sets the minimum time required between consecutive axle pulses on the same sensor before the next pulse is counted as a new axle. This filters out optical chatter and noise that could otherwise cause double-counting.
+
+!!! warning 
+    Most users will never need to change this setting from default.  Setting
+    to an improper value will result in poor axle counting performance.  We
+    **strongly** advise against changing this value unless you know exactly
+    why you are changing it and what you are fixing.
+
+![Min Axle Time setting](img/lcd-sys-min-axle-time.png){width="380px"}
 
 * **Range:** `0 us` to `25000 us` (in `100 us` steps; `0` to `25` milliseconds)
 * **Default:** `5000 us` (`5` milliseconds)
-
-Most layouts will never need to change the `5000 us` default. If you notice double-counted axles on very slow trains, try increasing it slightly; if fast N- or Z-scale trains miss axles, try lowering it.
 
 ---
 
@@ -537,8 +611,8 @@ Shows the live internal state machine name for Track A (line 2) and Track B (lin
 
 Displays live hardware pin states using hollow circles (inactive / low) and filled circles (active / high):
 
-* **Line 2 (Track A):** `A1` and `A2` (axle counter sensor inputs), `TR` (Track A occupancy input), `EN` (emitter enable outputs for sensors A1 and A2).
-* **Line 3 (Track B):** `B1` and `B2` (axle counter sensor inputs), `TR` (Track B occupancy input), `EN` (emitter enable outputs for sensors B1 and B2).
+* **Line 2 (Track A):** `A1` and `A2` (axle counter sensor inputs), `TR` (Track A occupancy input), `EN` (enable outputs for sensors A1 and A2).
+* **Line 3 (Track B):** `B1` and `B2` (axle counter sensor inputs), `TR` (Track B occupancy input), `EN` (enable outputs for sensors B1 and B2).
 * **Line 4:** `AUX` (auxiliary/PTT relay output state).
 
 Pass a car or a small strip of paper through each axle sensor while watching this screen to confirm that `A1`, `A2`, `B1`, and `B2` fill in cleanly when blocked.
@@ -562,13 +636,18 @@ Displays internal ESP32-S2 runtime memory statistics (in bytes) for technical su
 
 ![Version](img/lcd-version.png){width="380px"}
 
-Displays the installed firmware release version (`Ver`) and the short Git commit hash (`Git Rev`). Include these values if you contact Iowa Scaled Engineering support.
+Displays the installed firmware release version (`Ver`) and the short Git
+commit hash (`Git Rev`).  Include these values if you contact us for support.
 
 ### Config Code
 
 ![Config Code](img/lcd-config-code.png){width="380px"}
 
-Generates a compact alphanumeric code encoding all of your current menu settings (and also prints the code to the USB serial console). If the code spans more than 60 characters (3 screen lines), **PREV** and **NEXT** buttons and a page indicator (such as `1/2`) appear on the bottom line. You can snap a photo of this screen to share your exact configuration with support or record a backup of your settings.
+Generates a compact alphanumeric code encoding all of your current menu
+settings.  If the code spans more than 60 characters (3 screen lines),
+**PREV** and **NEXT** buttons and a page indicator (such as `1/2`) appear on
+the bottom line.  Snap a photo of this screen to share your exact
+configuration if you contact us for support.
 
 ### Factory Reset
 
