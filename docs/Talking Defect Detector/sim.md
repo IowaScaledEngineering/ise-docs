@@ -3,7 +3,8 @@ title: Defect Simulation
 ---
 # Defect Rate Calculator
 
-Because the Talking Defect Detector rolls for defects **on each passing axle** rather than once per train, it is easy to underestimate how often defects will occur when multiple defect types are enabled at the same time. For example, with the four factory-default defects active (`125`, `125`, `150`, and `250`), a 25-car train (100 axles) has a **93%+** chance of flagging at least one defect—great for demos and testing, but much more frequent than a real railroad!
+The Talking Defect Detector "rolls the dice" for defects **on each passing axle** rather than once per
+train.  For this reason, it is easy to underestimate how often defects will occur when multiple defect types are enabled at the same time. For example, with the four factory-default defects active (`125`, `125`, `150`, and `250`), a 25-car train (100 axles) has a **93%+** chance of flagging at least one defect—great for demos and testing, but much more frequent than a real railroad!
 
 Use the interactive calculator below to experiment with your typical train length and defect axle rates before programming them into the [Defects](menu-ref.md#defects) menu or your [`config.txt`](custom.md#defining-custom-defects-defect) file.
 
@@ -16,7 +17,7 @@ Use the interactive calculator below to experiment with your typical train lengt
     * Higher numbers mean **fewer** defects (for example, `2000` is much rarer than `200`).
     * Leave a box **blank** or enter **`0`** to disable that defect type.
     * The first six rows match the six built-in defects in the LCD menu. Rows 7 to 10 are provided if you add extra custom `[defect]` blocks in [`config.txt`](custom.md#defining-custom-defects-defect).
-3. **Try the quick presets** (**Factory Defaults**, **Operating Session**, or **Clear All**) to compare demo-friendly rates against realistic operating-session rates.
+3. **Try the quick presets** (**Factory Defaults** or **Operating Session**) to compare demo-friendly rates against realistic operating-session rates.
 4. **Watch the predictions update live** on the right:
     * **Single-Axle Risk:** The combined chance that any individual axle triggers a defect.
     * **Trains with NO defects:** Percentage of trains that pass cleanly.
@@ -97,12 +98,31 @@ Use the interactive calculator below to experiment with your typical train lengt
 
 ---
 
-## Notes on How the Detector Rolls for Defects
+## Notes
 
-* **Exact firmware math:** On each evaluated axle, the detector checks enabled defects from **rarest to most common** (highest axle rate first) and stops as soon as one defect triggers—so at most one defect can occur on any single axle. This calculator reproduces that exact sequential logic (including the firmware's integer math) and combines it with the binomial distribution across your train length.
-* **First few axles skipped:** During normal operation, the detector waits until a train reaches [Minimum Axles](menu-ref.md#minimum-axles) (default `8`) before beginning defect rolls. For short trains, you can subtract your **Minimum Axles** setting from your total train axles when entering **Average Axles Per Train** for an even closer match.
-* **Random Integrity Failures are separate:** [Random Integrity](menu-ref.md#random-integrity) failures are rolled once per *train* (not per axle), so they are not included in the per-axle numbers above.
+On each axle, the detector "rolls the dice" for each of the enabled defects
+from rarest to most common (highest axle rate first, to prevent starvation
+of the rare defects) and stops as soon as one defect triggers.  So, at most
+one defect can occur on any single axle.  The calculator mathematically
+reproduces this same behavior.
 
-!!! tip "Choosing Rates for Your Layout"
-    * **For a train show or casual running** where you want visitors to hear defects frequently, keep total defective trains around **50% to 80%** (the factory defaults are tuned for this).
-    * **For a realistic operating session** where a defect forces a crew to stop, inspect their train, and potentially set out a bad-order car, aim for roughly **5% to 20%** of trains (**~1 in 5** to **1 in 20 trains**). Click **Operating Session** above for a good starting point.
+During normal operation, the detector waits until a train reaches 
+[Minimum Axles](menu-ref.md#minimum-axles) (default `8`) before allowing
+defects.  For short trains, you can subtract your **Minimum Axles** setting
+from your total train axles when entering **Average Axles Per Train** for an
+even closer match.
+
+[Random Integrity](menu-ref.md#random-integrity) failures are rolled once
+per *train* (not per axle), so they are not included in the calculations
+above.
+
+### Choosing Rates for Your Layout
+
+For a train show or casual running where you want visitors to hear defects
+frequently, keep total defective trains around **50% to 80%** (the factory
+defaults are tuned for this).
+
+For a realistic operating session where a defect forces a crew to stop,
+inspect their train, and potentially set out a bad-order car, aim for low
+single digit percentage of trains.  Click **Operating Session** above for a
+good starting point.

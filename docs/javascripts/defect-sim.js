@@ -5,10 +5,10 @@
     var PROBABILITY_MAX = 1000000;
 
     var DEFECT_SLOTS = [
-        { id: 1, label: "Hot Journal",        factory: 125,  ops: 1500 },
-        { id: 2, label: "Hot Wheel",          factory: 125,  ops: 2000 },
-        { id: 3, label: "High Impact Wheel",  factory: 150,  ops: 3000 },
-        { id: 4, label: "Dragging Equipment", factory: 250,  ops: 4000 },
+        { id: 1, label: "Hot Journal",        factory: 125,  ops: 12000 },
+        { id: 2, label: "Hot Wheel",          factory: 125,  ops: 15000 },
+        { id: 3, label: "High Impact Wheel",  factory: 150,  ops: 12000 },
+        { id: 4, label: "Dragging Equipment", factory: 250,  ops: 20000 },
         { id: 5, label: "High Load",          factory: "",   ops: ""   },
         { id: 6, label: "Wide Load",          factory: "",   ops: ""   },
         { id: 7, label: "Custom Defect 7",    factory: "",   ops: ""   },

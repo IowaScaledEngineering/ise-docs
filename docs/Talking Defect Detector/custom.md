@@ -54,7 +54,7 @@ Here are two common starting recipes:
 | Style | Suggested Settings |
 | :--- | :--- |
 | **Train Show / Demo Mode** *(frequent action)* | Keep factory defaults: Hot Journal `125`, Hot Wheel `125`, High Impact Wheel `150`, Dragging Equip `250`, Random Integrity `100`. Most 20- to 30-car trains will hear an occasional defect. |
-| **Prototype Operating Session** *(rare, dramatic defects)* | Raise defect axle rates to `1000` to `5000` (for example, Hot Journal `1500`, Hot Wheel `2000`, High Impact Wheel `3000`, Dragging Equip `4000`) and Random Integrity to `500` or Off. Most trains pass cleanly, making a real defect an event for the crew. |
+| **Prototype Operating Session** *(rare, dramatic defects)* | Raise defect axle rates into the tens of thousands (for example, Hot Journal `12000`, Hot Wheel `15000`, High Impact Wheel `12000`, Dragging Equip `20000` — roughly 1 in 36 trains for a 25-car train) and Random Integrity to `500` or Off. Most trains pass cleanly, making a real defect an event for the crew. |
 
 ### Weather, Radio Realism & Fascia Display
 
