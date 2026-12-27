@@ -5,32 +5,34 @@ title: Customization
 
 Every railroad has its own style of trackside defect detector—from terse "talk-on-defect-only" units that stay quiet unless something goes wrong, to chatty detectors that announce milepost, track, direction, axle count, speed, train length, and ambient temperature on every train.
 
-The Talking Defect Detector supports three levels of customization so you can go as simple or as prototype-specific as you like:
+The Talking Defect Detector supports three levels of customization allowing
+you to go anywhere from simple and generic to exact replicas of prototype
+detectors:
 
-1. **Built-in LCD menus** — Adjust location, scale, speed, temperature, defect rates, audio effects, and which elements are spoken, all from the fascia display with no computer required.
-2. **Custom voices on a microSD card** — Swap in additional voices from Iowa Scaled Engineering or record your own custom voice and vocabulary words.
-3. **Full message & defect scripting via `config.txt`** — Take complete control over exact phrasing, custom railroad/location names, custom tone patterns, and your own defect types.
+1. **Built-in voice and messages** — Adjust location, defect rates, spoken elements and more, all from the fascia display with no computer required.  This is where you should always start, even if you plan to embark on full customization, in order to familiarize yourself with the capabilities.
+2. **Custom voices on a microSD card** — Swap in additional voices from Iowa Scaled Engineering or record your own custom messages or vocabulary words.
+3. **Full message & defect scripting via `config.txt`** — Take complete control over exact phrasing, custom railroad/location names, and your own defect types.
 
 ---
 
 ## Built-In Customization Options
 
-Everything in this section can be configured directly from the fascia LCD using the **MENU** button—no microSD card or computer is needed. For button-by-button instructions and LCD screen illustrations of each setting, see the [Menu Reference Guide](menu-ref.md).
+Everything in this section can be configured directly from the fascia LCD using the **MENU** button — no microSD card or computer is needed. For button-by-button instructions and LCD screen illustrations of each setting, see the [Menu Reference Guide](menu-ref.md).
 
 ### Location, Track & Prototype Identity
 
 Start here to make the detector sound like it belongs on your specific railroad:
 
-* **Milepost ([Milepost](menu-ref.md#milepost)):** Set any location from `0.0` to `9999.9` (default `346.9`).
-* **Track Names ([Track](menu-ref.md#track)):** Pick from `Track 1`, `Track 2`, `Main 1`, `Main 2`, `North Track`, `South Track`, `East Track`, or `West Track` for Track A and Track B. If you only monitor a single track, you can also silence track names altogether under [Messages → Message Field Toggles](menu-ref.md#message-field-toggles).
-* **Travel Direction ([Direction](menu-ref.md#direction)):** Choose how Direction 1 (`sensor 1 → sensor 2`) and Direction 2 (`sensor 2 → sensor 1`) are announced (`Eastbound`/`Westbound`, `Northbound`/`Southbound`, or `East`/`West`/`North`/`South`). You can also enable **Trigger Dir 1 Only** or **Trigger Dir 2 Only** if you only want trains moving in one direction inspected.
+* **Milepost ([Milepost](menu-ref.md#milepost)):** Set any milepost location from `0.0` to `9999.9` (default `346.9`).
+* **Track Names ([Track](menu-ref.md#track)):** Pick from `Track 1`, `Track 2`, `Main 1`, `Main 2`, `North Track`, `South Track`, `East Track`, or `West Track` for Track A and Track B. If you only monitor a single track, you can also silence track names altogether under [Message Field Toggles](menu-ref.md#message-field-toggles).
+* **Travel Direction ([Direction](menu-ref.md#direction)):** Choose how directions are announced (`Eastbound`/`Westbound`, `Northbound`/`Southbound`, or `East`/`West`/`North`/`South`). You can also enable **Trigger Dir 1 Only** or **Trigger Dir 2 Only** if you only want trains moving in one direction inspected.
 * **Rail Side Names ([Rail Names](menu-ref.md#rail-names)):** Pick whether defect locations are called out as `Left/Right`, `East/West`, or `North/South` rail.
 
 ### Scale, Speed & Train Detection
 
 Match the detector to your modeling scale and operating speeds:
 
-* **Model Scale & Units ([Speed](menu-ref.md#speed)):** Set **Speed Scale** to your modeling scale (`87.1` for HO, `160.0` for N, `48.0` for O, `220.0` for Z, etc.) and choose **MPH** or **KPH**. Units automatically apply to both speed and estimated train length (feet for MPH, meters for KPH).
+* **Model Scale & Units ([Speed](menu-ref.md#speed)):** Set **Speed Scale** to your modeling scale (HO, N, etc.) and choose **MPH** or **KPH**. Units automatically apply to both speed and estimated train length (feet for MPH, meters for KPH).
 * **Slow-Speed Behavior ([Speed](menu-ref.md#speed)):** Set **Minimum Speed** (default `10 mph`) to control when *"train too slow"* triggers—or set it to `0` if you run slow switching moves past the detector and want it disabled. You can also choose whether speed is measured at train entrance or exit (**Enter/Exit**) and whether *"train too slow"* plays immediately as a **Standalone** broadcast or is folded into the **Exit Message**.
 * **Axle & Timeout Thresholds ([Axles](menu-ref.md#axles), [Timing](menu-ref.md#timing)):**
     * **Entrance Axles** (default `4`) prevents accidental triggers from a hand or a stray bumped car.
@@ -39,7 +41,7 @@ Match the detector to your modeling scale and operating speeds:
 
 ### Controlling What the Detector Says
 
-Under the [Messages](menu-ref.md#messages) menu, you can shape the built-in broadcasts without writing a single line of configuration code:
+Under the [Messages](menu-ref.md#messages) menu, you can tailor the built-in broadcasts:
 
 * **Toggle entire announcements:** Turn **Entrance Message** off for detectors that stay quiet until the train clears, turn **Live Defect Msgs** off to hold defect alerts until the exit summary, or turn **Exit Message → Talk Defect Only** on for modern "silent unless defective" operation.
 * **Pick which details are spoken:** Individually enable or disable **Include Milepost**, **Include Track Name**, **Include Axle Count**, **Include Speed**, **Include Length** *(off by default)*, **Include Direction**, **Include Rail Name**, and **Include Temp**.

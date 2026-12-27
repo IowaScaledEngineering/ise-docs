@@ -91,7 +91,7 @@ For example, setting `346.9` causes the detector to announce *"milepost three fo
 
 ![Track menu](img/lcd-track-menu.png){width="380px"}
 
-Assigns the spoken and displayed names for the two detector track channels (**Track A** and **Track B**). If you are only monitoring a single track, you only need to set **Track A Name** (or turn off track name announcements completely under [Messages → Message Field Toggles](#message-field-toggles)).
+Assigns the spoken and displayed names for the two detector track channels (**Track A** and **Track B**). If you are only monitoring a single track, you only need to set **Track A Name** (or turn off track name announcements completely under [Message Field Toggles](#message-field-toggles)).
 
 ### Track A Name & Track B Name
 
@@ -518,7 +518,7 @@ Configures display preferences, auxiliary relay timing, and sensor debounce filt
 * **Options:** `On` / `Off`
 * **Default:** `On`
 
-Shows or hides the milepost on the top line of the Home screen. *(This only affects the LCD; spoken milepost announcements are controlled separately in [Messages → Message Field Toggles](#message-field-toggles).)*
+Shows or hides the milepost on the top line of the Home screen. *(This only affects the LCD; spoken milepost announcements are controlled separately in [Message Field Toggles](#message-field-toggles).)*
 
 ### Temp Display
 
@@ -527,7 +527,7 @@ Shows or hides the milepost on the top line of the Home screen. *(This only affe
 * **Options:** `On` / `Off`
 * **Default:** `On`
 
-Shows or hides the temperature on the third line of the Home screen. *(Spoken temperature announcements are controlled separately in [Messages → Message Field Toggles](#message-field-toggles).)*
+Shows or hides the temperature on the third line of the Home screen. *(Spoken temperature announcements are controlled separately in [Message Field Toggles](#message-field-toggles).)*
 
 ### Backlight Level
 
