@@ -253,10 +253,8 @@ one **`event1`**–**`event4`** folder, both run **at the same time**:
   those sounds right on top of the ambient background.
 
 For example, you can put a looping river sound in `/ambient` (set to 45% in
-`config.txt` so it sits softly in the background), a self-triggering cow moo in
-`/event1` (playing every 20–90 seconds on its own), a train-detector crossing
-bell in `/event2`, and a push-button train whistle in `/event3`—and play any
-combination of them simultaneously over the river.
+`config.txt` so it sits softly in the background), a self-triggering splash in the stream in
+`/event1` (playing every 20–90 seconds on its own), the sound of a water tank spout being pulled down and filling a tender in `/event2` that's triggered by a sensor in the track, and a push-button train whistle in `/event3`—and play any combination of them simultaneously over the river.
 
 ### Event Mode (Polyphonic)
 
@@ -393,8 +391,7 @@ The `ambientVolume` and `event1Volume`–`event4Volume` settings use a perceptua
 
 * **`100`** — Full volume (`0 dB`)
 * **`70`** — Noticeably softer (`-6 dB`)
-* **`50`** — Roughly half as loud (`-12 dB` — great starting point for a
-  background ambient bed)
+* **`50`** — Roughly half as loud (`-12 dB`)
 * **`30`** — Quiet background (`-21 dB`)
 * **`0`** — Muted
 
@@ -476,13 +473,190 @@ volumeDown = 8
 
 ---
 
+## Alternate Speakers
+
+The SoundBytes Custom includes a compact 8-ohm speaker enclosure that mounts
+easily under the benchwork and works well for most installations.  If you need
+more output power, you have two options:
+
+* *Use a larger speaker (4 to 8 ohms):* The onboard amplifier supports any
+  4- to 8-ohm speaker and delivers up to approximately 1.3W into a 4-ohm load
+  (compared to 0.8W into the included 8-ohm speaker).  To attach an alternate
+  speaker, cut and splice the included speaker cable—connect the **yellow and
+  red** wires to the positive (`+`) terminal and the **blue and black** wires
+  to the negative (`-`) terminal.
+* *Add a second 8-ohm speaker in parallel:* A second 8-ohm speaker module can
+  be ordered from ISE and wired in parallel with the included speaker (forming
+  a 4-ohm load).  Contact us at [support@iascaled.com](mailto:support@iascaled.com)
+  for details.
+
+---
+
+## Firmware Differences
+
+This manual covers the newer version 2 and later for the SoundBytes Custom, which included several notable changes and upgrades. Boards before January 2027 shipped with the original version 1 firmware.  The hardware is the same, and older boards can be updated to take advantage of the new capabilities.  See
+[Upgrading Firmware](#upgrading-firmware) below for instructions.
+
+You can quickly tell which firmware a board is running by watching the **blue
+LED** at power-up (with a valid microSD card inserted): the original firmware
+flashes **four steady blinks**, while the polyphonic firmware flashes **two
+sets of fast double blinks** (`blink-blink ... blink-blink`).
+
+### Summary of Differences
+
+| Feature | V1 Firmware | V2+ Firmware |
+| ------- | ----------------- | ------------------- |
+| **Simultaneous Channels** | 1 channel at a time (monophonic); active events queue one after another | Up to 5 channels mixed simultaneously (`/ambient` + `/event1`–`/event4`) |
+| **Ambient + Event Folders** | `/ambient` takes precedence and ignores any event folders on the card | **Combined Ambient + Event Mode**: `/ambient` plays automatically at power-up (no jumper needed) while events mix on top |
+| **Audio Formats** | 16-bit mono WAV only | 16-bit WAV and MP3, mono or stereo (mixed down to mono automatically) |
+| **Sample Rates** | 8, 16, 32, or 44.1 kHz | 8, 11.025, 12, 16, 22.05, 24, 32, 44.1, or 48 kHz (freely mixed, resampled in real time) |
+| **Seamless Looping** | BME Mode only (when all files share the same sample rate); Continuous Mode has a gap between clips | Seamless in Ambient, Continuous, and BME modes—even across mixed sample rates and WAV/MP3 files |
+| **Root-Directory Audio** | Not supported (requires an `/ambient` folder) | Files placed directly in `/` automatically play in Ambient-Only Mode |
+| **Advanced Config (`config.txt`)** | Not supported | Optional `config.txt` for per-folder mix volumes, random self-triggering, sensor off-delays, ambient silence pauses, and fade rates |
+| **Startup Blue LED** | 4 steady blinks | 2 sets of fast double blinks (`blink-blink ... blink-blink`) |
+
+!!! note "Compatibility with Existing microSD Cards"
+    Most microSD cards set up for the original firmware—including existing
+    folder layouts, `.opt` option files, and `begin.wav`/`end.wav` filenames—work
+    without modification after upgrading.  The one behavioral difference to keep
+    in mind is having **both** `/ambient` and `/event1`–`/event4` folders on the
+    same card: the original V1 firmware ignored the event folders, whereas the
+    V2 firmware runs both together in
+    [Combined Ambient + Event Mode](#combined-ambient-event-mode).
+
+---
+
+## Upgrading Firmware
+
+Updating your SoundBytes Custom takes only a few minutes and is done right
+through your web browser—no special programmer or software installation is
+required.  If you ever run into trouble, you cannot permanently damage the
+board from a failed update; you can simply retry the steps below from the
+beginning.
+
+### What You Will Need
+
+* A computer (Windows, macOS, or Linux) running **Google Chrome** (Firefox is only supported with the WebSerial extension)*
+* A Mini-USB data cable
+* A small metal object to briefly bridge two holes on the board—such as metal tweezers or a short piece of wire
+* The latest firmware `.bin` file: **[Download SoundBytes Custom Firmware (.bin)](TODO-FIRMWARE-LINK)** *(firmware link to be added)*
+
+### Step-by-Step Instructions
+
+**Step 1 - Download the Firmware File**
+
+Download the `.bin` firmware file using the link above and save it somewhere
+easy to find, such as your **Downloads** folder or Desktop.
+
+!!! note "Do Not Open the `.bin` File"
+    Your computer will not know how to open a `.bin` file if you double-click
+    it—that is completely normal.  You will select this file inside the web
+    browser tool in Step 5.
+
+**Step 2 - Open the Web Update Tool**
+
+Using **Google Chrome**, open the ISE firmware update tool:  [https://esptool.iascaled.com/](https://esptool.iascaled.com/)
+
+**Step 3 - Put the Board into Update (Bootloader) Mode**
+
+Before connecting to your computer, **disconnect external layout power** from
+connector `J1` (`VIN`/`GND`) and unplug any USB cable from the board.  The
+board needs to power up fresh from your computer's USB port while in update
+mode.
+
+1. Locate the two small round pads labeled **`JP2`** on the circuit board
+   (just to the right of the silver ESP32-S2 module, directly below the microSD
+   card slot).
+2. Plug the standard end of your Mini-USB cable into your computer.
+3. Hold your tweezers, wire, or small screwdriver firmly across **both
+   pads of `JP2`** so they are electrically connected together.
+4. While keeping `JP2` bridged, plug the Mini-USB end of the cable into the
+   SoundBytes Custom.
+5. Wait about 1 second, then lift the metal object off `JP2`.
+
+!!! tip "What Should the LEDs Do?"
+    In update mode, the board will stay quiet and the normal startup blue LED
+    blinks will **not** happen.  That is expected—it means the board is paused
+    and waiting for the new firmware.
+
+**Step 4 - Connect to the Board**
+
+1. On [esptool.iascaled.com](https://esptool.iascaled.com/), click the
+   **Connect** button.
+2. A popup window will appear in your browser listing available serial ports.
+   Select the port for your SoundBytes Custom—it will usually be labeled
+   ESP32-S2 (for example, `ESP32-S2 (COM3)` or `USB Serial Device (COM3)`
+   on Windows, `cu.usbmodem...` on macOS, or `ttyACM0` on Linux)—and click
+   **Connect**.
+3. Wait a few seconds for the log window at the bottom of the page to confirm
+   that it has connected and detected an **ESP32-S2** chip.
+
+!!! note "Not Sure Which Port to Pick?"
+    If multiple ports are listed, click **Cancel**, unplug the Mini-USB cable,
+    and click **Connect** again to see which port disappears.  Then repeat
+    Step 3 and choose the port that reappears.
+
+**Step 5 - Select the Firmware File and Set the Address**
+
+1. In the first file row on the page, click **Choose file** and select the
+   `.bin` firmware file you downloaded in Step 1.
+2. Check the **address (offset)** box next to that file and make sure it is set
+   to `0x0` (zero, lowercase `x`, zero).
+
+!!! warning "Verify the Address Is `0x0`"
+    The web tool may pre-fill the address box with another value (such as
+    `0x1000`).  Be sure to change it to **`0x0`** before programming, and leave
+    any other file rows empty.  You do **not** need to click **Erase**.
+
+**Step 6 - Program the Board**
+
+1. Click the *Program* button (and confirm if prompted).
+2. A progress bar and status messages will appear as the new firmware is
+   written to the board.  This normally takes less than a minute.  **Do not
+   unplug the USB cable or close the browser tab** while programming is in
+   progress.
+3. Wait until the log reports that programming is complete (for example,
+   `Done!` or `Finished`).
+
+**Step 7 - Restart and Verify**
+
+1. Click *Disconnect* on the webpage (or close the browser tab).
+2. Unplug the Mini-USB cable from the SoundBytes Custom, wait 2–3 seconds,
+   and plug it back in — this time without touching `JP2` to let it start up normally.
+3. With a valid microSD card inserted, watch the **blue LED** on the board.
+   You should now see **two sets of fast double blinks**
+   (`blink-blink ... blink-blink`), confirming that the new firmware is
+   installed and ready to use!
+
+**Troubleshooting**
+
+* *No port appears in the Connect popup:* Try another Mini-USB cable—many
+  older cables only provide power and lack data wires.  Also verify that
+  external power is disconnected from `J1` and repeat Step 3, making sure both
+  pads of `JP2` stay bridged while plugging in the USB cable.
+* *The Connect button does nothing or shows a browser error:* Make sure you are
+  using Google Chrome on a desktop or laptop computer.  Safari, Firefox, and mobile browsers do not support Web
+  Serial.
+* *The board does not blink or play sounds after updating:* First, make sure
+  you unplugged and replugged USB (with nothing touching `JP2`) to restart the
+  board out of update mode.  If it still does not start up normally, double-check
+  that the address in Step 5 was set to **`0x0`** (not `0x1000`) and repeat
+  Steps 3–7.
+* *Still need help?* Contact us at
+  [support@iascaled.com](mailto:support@iascaled.com) and we will be glad to
+  help (or update the board for you).
+
+---
+
 ## Specifications
 
 **Input Power:**  5 to 24 volts DC (or 5V via USB)  
-**Audio Formats:**  WAV (16-bit PCM, mono/stereo) and MP3 (Layer III, mono/stereo, CBR/VBR)  
+**Audio Formats:**  WAV (16-bit PCM, mono/stereo) and MP3 (MPEG Layer III, mono/stereo, CBR/VBR)  
 **Sample Rates:**  8, 11.025, 12, 16, 22.05, 24, 32, 44.1, and 48 kHz  
-**Polyphony:**  Up to 5 simultaneous channels (4 events + 1 ambient)  
+**Sound Channels:**  Up to 5 simultaneous channels (4 events + 1 ambient)  
 **Storage:**  microSD card (FAT16 / FAT32)  
+**Speaker Impedance:** 4 to 8 ohms (included speaker is 8 ohms)  
+**Speaker Power:** Up to 0.8W into included 8 ohm speaker, 1.3W into 4 ohm speaker  
 **Size (Control Board):**  3.75"(L) x 2.25"(W) x 0.5"(H)  
 **Size (Speaker):**  1.25"(L) x 1.25"(W) x 1"(H)  
 
