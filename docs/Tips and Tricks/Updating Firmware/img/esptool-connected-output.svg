@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Output terminal window confirming Connected to ESP32-S2">
+  <defs>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect x="10" y="10" width="740" height="200" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- Output Header Row -->
+  <rect x="34" y="28" width="14" height="14" rx="2" fill="#ef5552"/>
+  <polyline points="37,35 40,38 45,32" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <text x="56" y="40" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" fill="#212121">Output</text>
+  <text x="726" y="40" text-anchor="end" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#ef5552">TERMINAL ↗</text>
+
+  <!-- Terminal Box -->
+  <rect x="34" y="50" width="692" height="136" rx="4" fill="#f5f5f5" stroke="#dadce0" stroke-width="1.2"/>
+  <text x="48" y="74" font-family="Roboto Mono, Consolas, monospace" font-size="12" fill="#546e7a">esptool.js</text>
+  <text x="48" y="94" font-family="Roboto Mono, Consolas, monospace" font-size="12" fill="#546e7a">Serial port WebSerial VendorID 0x303a ProductID 0x0002</text>
+  <text x="48" y="114" font-family="Roboto Mono, Consolas, monospace" font-size="12" fill="#546e7a">Connecting....  Detecting chip type... ESP32-S2</text>
+  <text x="48" y="134" font-family="Roboto Mono, Consolas, monospace" font-size="12" fill="#546e7a">Chip is ESP32-S2   Uploading stub... Running stub...</text>
+
+  <!-- Highlighted Connected line -->
+  <rect x="42" y="144" width="236" height="26" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="52" y="162" font-family="Roboto Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1b5e20">Connected to ESP32-S2</text>
+
+  <!-- Callout Label -->
+  <line x1="278" y1="157" x2="320" y2="157" stroke="#2e7d32" stroke-width="2"/>
+  <polygon points="286,152 276,157 286,162" fill="#2e7d32"/>
+  <rect x="320" y="141" width="388" height="32" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="514" y="161" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Success! Your board is connected and ready to program.</text>
+</svg>
