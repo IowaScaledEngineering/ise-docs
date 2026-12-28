@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="ISE ESP Web Tool initial screen highlighting Enter Bootloader and Connect buttons">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Browser Window Frame -->
+  <rect x="10" y="10" width="740" height="380" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5" filter="url(#shadow)"/>
+  <!-- Browser Top Bar -->
+  <path d="M10 18 a8 8 0 0 1 8 -8 h724 a8 8 0 0 1 8 8 v26 h-740 z" fill="#f1f3f4"/>
+  <circle cx="30" cy="27" r="5" fill="#ff5f56"/>
+  <circle cx="48" cy="27" r="5" fill="#ffbd2e"/>
+  <circle cx="66" cy="27" r="5" fill="#27c93f"/>
+  <rect x="92" y="16" width="560" height="22" rx="11" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+  <text x="110" y="31" font-family="Roboto, -apple-system, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f6368">https://esptool.iascaled.com/</text>
+
+  <!-- ISE Red Header Bar -->
+  <rect x="10" y="44" width="740" height="44" fill="#ef5552"/>
+  <rect x="28" y="55" width="38" height="22" rx="3" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+  <text x="47" y="70" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">ISE</text>
+  <text x="78" y="71" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#ffffff">ESP Web Tool</text>
+
+  <!-- Main Center Heading -->
+  <text x="380" y="116" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#212121">ESP Web Tool</text>
+  <text x="380" y="135" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#757575">Flash ESP32 firmware directly from your browser.</text>
+
+  <!-- Action Buttons Row -->
+  <!-- Connect Button -->
+  <rect x="195" y="168" width="128" height="38" rx="4" fill="#ef5552"/>
+  <text x="259" y="192" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#ffffff">CONNECT</text>
+
+  <!-- Enter Bootloader Button -->
+  <rect x="335" y="168" width="174" height="38" rx="4" fill="#ffffff" stroke="#ef5552" stroke-width="1.5"/>
+  <text x="422" y="192" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#ef5552">ENTER BOOTLOADER</text>
+
+  <!-- Settings Icon Button -->
+  <rect x="521" y="168" width="42" height="38" rx="4" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.2"/>
+  <circle cx="542" cy="187" r="6" fill="none" stroke="#757575" stroke-width="2"/>
+  <circle cx="542" cy="187" r="2" fill="#757575"/>
+
+  <!-- Highlight Box around Connect -->
+  <rect x="190" y="163" width="138" height="48" rx="7" fill="none" stroke="#1976d2" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <!-- Callout B (left) -->
+  <rect x="26" y="161" width="144" height="52" rx="6" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+  <text x="98" y="181" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0d47a1">Hardware Boot Button</text>
+  <text x="98" y="197" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1565c0">Click Connect directly</text>
+  <text x="98" y="209" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1565c0">once in bootloader mode</text>
+  <line x1="170" y1="187" x2="189" y2="187" stroke="#1976d2" stroke-width="2"/>
+
+  <!-- Highlight Box around Enter Bootloader -->
+  <rect x="330" y="163" width="184" height="48" rx="7" fill="none" stroke="#d32f2f" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <!-- Callout A (right) -->
+  <rect x="576" y="156" width="158" height="62" rx="6" fill="#ffebee" stroke="#d32f2f" stroke-width="1.5"/>
+  <text x="655" y="175" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#b71c1c">No Boot Button?</text>
+  <text x="655" y="190" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#c62828">(Squealer / SoundBytes)</text>
+  <text x="655" y="205" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#c62828">Click Enter Bootloader first</text>
+  <path d="M576 187 L568 187 L568 151 L422 151 L422 162" fill="none" stroke="#d32f2f" stroke-width="2"/>
+  <polygon points="417,157 427,157 422,164" fill="#d32f2f"/>
+
+  <!-- Quick Start Card -->
+  <rect x="210" y="224" width="340" height="72" rx="4" fill="#ffffff" stroke="#e0e0e0" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="210" y="224" width="4" height="72" rx="2" fill="#ef5552"/>
+  <text x="226" y="242" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#212121">Quick Start</text>
+  <text x="226" y="258" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#424242">1. Click Connect   2. Select serial port</text>
+  <text x="226" y="273" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#424242">3. Add your .bin file &amp; set flash address</text>
+  <text x="226" y="288" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#424242">4. Click Program to flash the device</text>
+
+  <!-- Output Terminal Window at Bottom -->
+  <rect x="108" y="306" width="13" height="13" rx="2" fill="#ef5552"/>
+  <polyline points="111,312.5 113.5,315 118,309.5" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="128" y="317" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" fill="#212121">Output</text>
+  <text x="648" y="317" text-anchor="end" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#ef5552">TERMINAL ↗</text>
+
+  <rect x="108" y="325" width="544" height="50" rx="4" fill="#f5f5f5" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="120" y="346" font-family="Roboto Mono, Consolas, monospace" font-size="11.5" fill="#36464e">Click Connect to start</text>
+</svg>

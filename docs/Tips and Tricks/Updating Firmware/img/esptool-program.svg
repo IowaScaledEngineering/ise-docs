@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="ISE ESP Web Tool connected screen showing flash address 0, selected .bin file, Program button, and Done output">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Window Frame -->
+  <rect x="10" y="10" width="740" height="370" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5" filter="url(#shadow)"/>
+  <!-- ISE Red Header -->
+  <path d="M10 18 a8 8 0 0 1 8 -8 h724 a8 8 0 0 1 8 8 v36 h-740 z" fill="#ef5552"/>
+  <rect x="28" y="21" width="38" height="22" rx="3" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+  <text x="47" y="36" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">ISE</text>
+  <text x="78" y="37" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#ffffff">ESP Web Tool</text>
+
+  <!-- File Upload Row -->
+  <rect x="80" y="88" width="600" height="58" rx="5" fill="#f5f5f5"/>
+
+  <!-- Offset Box (0x 0) -->
+  <rect x="96" y="100" width="84" height="36" rx="4" fill="#ffffff" stroke="#757575" stroke-width="1.2"/>
+  <rect x="102" y="93" width="22" height="12" fill="#f5f5f5"/>
+  <text x="105" y="103" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#616161">0x</text>
+  <text x="110" y="123" font-family="Roboto Mono, Consolas, monospace" font-size="14" font-weight="600" fill="#212121">0</text>
+
+  <!-- Selected Filename / Select Button -->
+  <rect x="210" y="99" width="390" height="38" rx="4" fill="#ffffff" stroke="#ef5552" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="405" y="123" text-anchor="middle" font-family="Roboto Mono, Consolas, monospace" font-size="13" font-weight="600" fill="#212121">snd-player-v2.0.bin</text>
+  <text x="646" y="123" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#d32f2f">✕</text>
+
+  <!-- Callout 1: Address 0 -->
+  <rect x="91" y="95" width="94" height="46" rx="6" fill="none" stroke="#d32f2f" stroke-width="2.2" stroke-dasharray="4,3"/>
+  <line x1="138" y1="95" x2="138" y2="78" stroke="#d32f2f" stroke-width="2"/>
+  <rect x="44" y="59" width="194" height="22" rx="11" fill="#d32f2f"/>
+  <text x="141" y="74" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">1. Leave address set to 0</text>
+
+  <!-- Callout 2: Select file -->
+  <line x1="405" y1="99" x2="405" y2="78" stroke="#1976d2" stroke-width="2"/>
+  <rect x="272" y="59" width="268" height="22" rx="11" fill="#1976d2"/>
+  <text x="406" y="74" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">2. Click Select &amp; pick your .bin file</text>
+
+  <!-- Row Controls (Reset | Multiple files OFF | Add) -->
+  <text x="96" y="169" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#d32f2f">RESET</text>
+  <!-- Toggle Switch OFF -->
+  <rect x="312" y="157" width="32" height="14" rx="7" fill="#bdbdbd"/>
+  <circle cx="319" cy="164" r="9" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="354" y="168" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#616161">Multiple files (leave OFF)</text>
+  <text x="664" y="169" text-anchor="end" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#ef5552">+ ADD</text>
+
+  <!-- Action Buttons Row -->
+  <rect x="80" y="196" width="114" height="36" rx="4" fill="#ffffff" stroke="#ed6c02" stroke-width="1.5"/>
+  <text x="137" y="219" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#ed6c02">DISCONNECT</text>
+
+  <rect x="242" y="196" width="96" height="36" rx="4" fill="#ffffff" stroke="#0288d1" stroke-width="1.5"/>
+  <text x="290" y="219" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0288d1">BACKUP</text>
+
+  <rect x="386" y="196" width="92" height="36" rx="4" fill="#ffffff" stroke="#d32f2f" stroke-width="1.5"/>
+  <text x="432" y="219" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#d32f2f">ERASE</text>
+
+  <!-- Program Button Highlighted -->
+  <rect x="556" y="196" width="124" height="36" rx="4" fill="#2e7d32"/>
+  <text x="618" y="219" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">PROGRAM</text>
+
+  <rect x="551" y="191" width="134" height="46" rx="7" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <line x1="618" y1="237" x2="618" y2="251" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="526" y="250" width="184" height="22" rx="11" fill="#2e7d32"/>
+  <text x="618" y="265" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">3. Click Program to flash</text>
+
+  <!-- Output Window at Bottom -->
+  <rect x="80" y="262" width="13" height="13" rx="2" fill="#ef5552"/>
+  <polyline points="83,268.5 85.5,271 90,265.5" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="100" y="273" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" fill="#212121">Output</text>
+
+  <rect x="80" y="282" width="600" height="82" rx="4" fill="#f5f5f5" stroke="#dadce0" stroke-width="1.2"/>
+  <text x="94" y="304" font-family="Roboto Mono, Consolas, monospace" font-size="11.5" fill="#546e7a">Flashing snd-player-v2.0.bin... 100%</text>
+  <text x="94" y="325" font-family="Roboto Mono, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1b5e20">Done!</text>
+  <text x="94" y="346" font-family="Roboto Mono, Consolas, monospace" font-size="12" font-weight="600" fill="#1b5e20">To run the new firmware please reset your device.</text>
+</svg>

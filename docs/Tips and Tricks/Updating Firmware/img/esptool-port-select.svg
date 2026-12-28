@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="Browser Web Serial port selection dialogs showing normal device port and re-enumerated ESP32-S2 bootloader port">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="760" height="280" rx="8" fill="#fafafa"/>
+
+  <!-- Left Dialog: Step A (Enter Bootloader port picker) -->
+  <text x="175" y="24" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#424242">1. After clicking "Enter Bootloader"</text>
+  <text x="175" y="40" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" fill="#757575">(Only for boards without a boot button)</text>
+
+  <rect x="24" y="52" width="302" height="196" rx="8" fill="#ffffff" stroke="#dadce0" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="42" y="76" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#202124">esptool.iascaled.com wants to connect</text>
+  <text x="42" y="92" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" fill="#5f6368">to a serial port</text>
+
+  <!-- Port List Left -->
+  <rect x="40" y="104" width="270" height="84" rx="4" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+  <rect x="41" y="105" width="268" height="30" fill="#e8f0fe"/>
+  <text x="52" y="124" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1967d2">USB Serial Device (COM4)</text>
+  <text x="52" y="152" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#757575">Communications Port (COM1)</text>
+
+  <!-- Buttons Left -->
+  <rect x="176" y="204" width="62" height="28" rx="4" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+  <text x="207" y="222" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f6368">Cancel</text>
+  <rect x="246" y="204" width="64" height="28" rx="4" fill="#1a73e8"/>
+  <text x="278" y="222" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">Connect</text>
+
+  <!-- Center Arrow (Re-enumerates) -->
+  <line x1="336" y1="150" x2="416" y2="150" stroke="#ef5552" stroke-width="2.5"/>
+  <polygon points="412,143 426,150 412,157" fill="#ef5552"/>
+  <text x="380" y="132" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#d32f2f">Restarts &amp;</text>
+  <text x="380" y="144" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#d32f2f">re-enumerates</text>
+  <text x="380" y="170" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10" fill="#757575">(wait 2-3 sec,</text>
+  <text x="380" y="182" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10" fill="#757575">new COM port)</text>
+
+  <!-- Right Dialog: Step B (Connect to Bootloader port) -->
+  <text x="585" y="24" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">2. After clicking "Connect"</text>
+  <text x="585" y="40" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" fill="#2e7d32">(All boards once in bootloader mode)</text>
+
+  <rect x="434" y="52" width="302" height="196" rx="8" fill="#ffffff" stroke="#4caf50" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="452" y="76" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#202124">esptool.iascaled.com wants to connect</text>
+  <text x="452" y="92" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11" fill="#5f6368">to a serial port</text>
+
+  <!-- Port List Right -->
+  <rect x="450" y="104" width="270" height="84" rx="4" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+  <rect x="451" y="105" width="268" height="32" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.2"/>
+  <text x="462" y="125" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">ESP32-S2 (COM5)</text>
+  <text x="462" y="154" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#757575">Communications Port (COM1)</text>
+
+  <!-- Buttons Right -->
+  <rect x="586" y="204" width="62" height="28" rx="4" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+  <text x="617" y="222" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5f6368">Cancel</text>
+  <rect x="656" y="204" width="64" height="28" rx="4" fill="#1a73e8"/>
+  <text x="688" y="222" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">Connect</text>
+
+  <!-- Footer Note -->
+  <text x="380" y="268" text-anchor="middle" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#616161">Port names vary by computer (e.g. COM# on Windows, cu.usbmodem... on macOS, ttyACM# on Linux).</text>
+</svg>
